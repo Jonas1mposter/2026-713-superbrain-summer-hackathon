@@ -1,0 +1,49 @@
+.section {
+  margin-top: 28rpx;
+}
+
+.option-row {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.option {
+  flex: 1;
+  min-height: 76rpx;
+  padding: 0 12rpx;
+  border: 1rpx solid #dfe4ec;
+  border-radius: 10rpx;
+  color: #344054;
+  background: #ffffff;
+  font-size: 26rpx;
+}
+
+.option-active {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  background: #eaf1ff;
+  font-weight: 800;
+}
+
+.setting-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.setting-title {
+  color: #172033;
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.setting-desc {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+}
+
+.note-card {
+  border-left: 8rpx solid #f59e0b;
+}

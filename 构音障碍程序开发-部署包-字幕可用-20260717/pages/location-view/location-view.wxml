@@ -1,0 +1,21 @@
+<view class="screen">
+  <view class="title" aria-label="查看家人位置标题">查看家人位置</view>
+  <view class="subtitle" aria-label="查看家人位置说明">
+    首次登录微信并扫描二维码完成绑定，绑定后可直接查看最新位置。
+  </view>
+
+  <view class="hero-card stack" style="margin-top: 28rpx;">
+    <button class="btn btn-primary" aria-label="扫描位置共享二维码" bindtap="scanShareCode">扫描共享二维码</button>
+    <button class="btn btn-secondary" aria-label="刷新家人位置" bindtap="loadShare" disabled="{{!shareId}}">刷新位置</button>
+  </view>
+
+  <view class="card stack" style="margin-top: 28rpx;">
+    <view class="section-title">位置状态</view>
+    <view class="muted" aria-label="位置查看状态">{{status}}</view>
+    <view class="result-box" aria-label="共享有效期">{{expiresText}}</view>
+    <view class="result-box" aria-label="家人当前位置">{{locationText}}</view>
+    <view class="result-box" aria-label="位置更新时间">{{updatedText}}</view>
+  </view>
+
+  <button class="btn btn-warning" style="margin-top: 28rpx;" aria-label="在微信地图中打开家人位置" bindtap="openLocation" disabled="{{!location}}">打开地图</button>
+</view>

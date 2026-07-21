@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="brand-row">
+    <view>
+      <view class="brand-name">个人短语库</view>
+      <view class="brand-subtitle">让系统优先理解你的表达</view>
+    </view>
+    <view class="status-pill">{{phrases.length}} 条</view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">添加你的表达</view>
+    <input class="input" style="margin-top: 16rpx;" placeholder="例如：我想出去走走" value="{{newText}}" bindinput="onNewText" maxlength="40" aria-label="新增短语" />
+    <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+      <view class="picker-row">分类：{{categories[categoryIndex]}} <text>选择</text></view>
+    </picker>
+    <button class="secondary-action" style="margin-top: 14rpx;" bindtap="addNewPhrase">保存短语</button>
+  </view>
+
+  <view class="section">
+    <input class="search-input" placeholder="搜索短语" value="{{query}}" bindinput="onSearch" aria-label="搜索短语" />
+  </view>
+
+  <view class="section phrase-list">
+    <view class="phrase-row" wx:for="{{visiblePhrases}}" wx:key="id">
+      <view class="phrase-copy">
+        <view class="phrase-text">{{item.text}}</view>
+        <view class="phrase-category">{{item.category}}{{item.custom ? ' · 自定义' : ''}}</view>
+      </view>
+      <view class="phrase-actions">
+        <button class="mini-button" data-text="{{item.text}}" bindtap="demoPhrase">演示</button>
+        <button class="mini-button danger-mini" wx:if="{{item.custom}}" data-id="{{item.id}}" bindtap="deletePhrase">删除</button>
+      </view>
+    </view>
+    <view class="card empty-state" wx:if="{{!visiblePhrases.length}}">没有找到匹配短语</view>
+  </view>
+</view>

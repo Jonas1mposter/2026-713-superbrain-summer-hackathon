@@ -1,0 +1,276 @@
+page {
+  background: #f7f8fa;
+  color: #172033;
+  font-size: 30rpx;
+}
+
+button {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: calc(28rpx + env(safe-area-inset-top)) 28rpx calc(52rpx + env(safe-area-inset-bottom));
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-name {
+  font-size: 38rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.brand-subtitle {
+  margin-top: 4rpx;
+  color: #667085;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.status-pill {
+  padding: 10rpx 16rpx;
+  border: 1rpx solid #d7dce5;
+  border-radius: 999rpx;
+  color: #667085;
+  background: #ffffff;
+  font-size: 22rpx;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 8rpx;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.hero {
+  margin-top: 32rpx;
+  padding: 34rpx 28rpx;
+  border: 1rpx solid #e1e6ee;
+  border-radius: 16rpx;
+  background: #ffffff;
+}
+
+.eyebrow {
+  color: #2563eb;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.hero-title {
+  margin-top: 14rpx;
+  color: #111827;
+  font-size: 48rpx;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hero-desc {
+  margin-top: 16rpx;
+  color: #667085;
+  font-size: 28rpx;
+  line-height: 1.65;
+}
+
+.primary-action,
+.secondary-action,
+.danger-action,
+.quiet-action {
+  width: 100%;
+  min-height: 96rpx;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.primary-action {
+  margin-top: 28rpx;
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.secondary-action {
+  color: #1d4ed8;
+  background: #eaf1ff;
+}
+
+.danger-action {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+.quiet-action {
+  color: #344054;
+  background: #eef1f5;
+}
+
+button[disabled] {
+  opacity: 0.45;
+}
+
+.action-title {
+  display: block;
+  font-size: 34rpx;
+}
+
+.action-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.section {
+  margin-top: 32rpx;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  color: #111827;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.section-link {
+  color: #2563eb;
+  font-size: 24rpx;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rpx;
+}
+
+.quick-item {
+  min-height: 84rpx;
+  padding: 18rpx;
+  box-sizing: border-box;
+  border: 1rpx solid #dfe4ec;
+  border-radius: 12rpx;
+  color: #172033;
+  background: #ffffff;
+  font-size: 28rpx;
+  text-align: left;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rpx;
+}
+
+.feature-card {
+  min-height: 150rpx;
+  padding: 22rpx;
+  box-sizing: border-box;
+  border: 1rpx solid #dfe4ec;
+  border-radius: 12rpx;
+  background: #ffffff;
+  text-align: left;
+}
+
+.feature-card-title {
+  color: #172033;
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.feature-card-desc {
+  margin-top: 10rpx;
+  color: #667085;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.card {
+  padding: 24rpx;
+  border: 1rpx solid #dfe4ec;
+  border-radius: 12rpx;
+  background: #ffffff;
+}
+
+.muted {
+  color: #667085;
+  line-height: 1.65;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #344054;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.input,
+.textarea,
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1rpx solid #cfd6e2;
+  border-radius: 10rpx;
+  color: #172033;
+  background: #ffffff;
+}
+
+.input,
+.search-input {
+  height: 86rpx;
+  padding: 0 20rpx;
+}
+
+.textarea {
+  min-height: 180rpx;
+  padding: 18rpx 20rpx;
+  line-height: 1.6;
+}
+
+.empty-state {
+  padding: 44rpx 24rpx;
+  color: #667085;
+  text-align: center;
+}
+
+.danger-text {
+  color: #b42318;
+}
+
+.font-medium {
+  font-size: 30rpx;
+}
+
+.font-large .live-caption,
+.font-large .final-caption {
+  font-size: 40rpx;
+}
+
+.font-xlarge .live-caption,
+.font-xlarge .final-caption {
+  font-size: 46rpx;
+}
+
+.high-contrast .live-caption,
+.high-contrast .final-caption,
+.high-contrast .candidate-selected {
+  border-color: #111827;
+  color: #000000;
+  background: #ffffff;
+}

@@ -1,0 +1,77 @@
+.section {
+  margin-top: 28rpx;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80rpx;
+  margin-top: 12rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border: 1rpx solid #dfe4ec;
+  border-radius: 10rpx;
+  color: #344054;
+  background: #ffffff;
+  font-size: 26rpx;
+}
+
+.picker-row text {
+  color: #2563eb;
+}
+
+.phrase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.phrase-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 20rpx;
+  border: 1rpx solid #dfe4ec;
+  border-radius: 10rpx;
+  background: #ffffff;
+}
+
+.phrase-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.phrase-text {
+  color: #172033;
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.phrase-category {
+  margin-top: 6rpx;
+  color: #667085;
+  font-size: 22rpx;
+}
+
+.phrase-actions {
+  display: flex;
+  gap: 8rpx;
+}
+
+.mini-button {
+  min-width: 86rpx;
+  padding: 12rpx 14rpx;
+  border: 0;
+  border-radius: 8rpx;
+  color: #1d4ed8;
+  background: #eaf1ff;
+  font-size: 22rpx;
+}
+
+.danger-mini {
+  color: #b42318;
+  background: #fff0ed;
+}

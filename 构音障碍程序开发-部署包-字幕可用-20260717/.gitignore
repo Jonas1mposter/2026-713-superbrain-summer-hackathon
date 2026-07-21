@@ -1,0 +1,5 @@
+server/node_modules/
+server/.env
+server/.env.local
+iflytek_medical_asr/.env
+iflytek_medical_asr/.venv/

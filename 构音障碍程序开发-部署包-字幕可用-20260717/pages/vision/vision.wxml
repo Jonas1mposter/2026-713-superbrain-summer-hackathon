@@ -1,0 +1,22 @@
+<view class="screen">
+  <view class="title" aria-label="视障辅助标题">视障辅助</view>
+  <view class="subtitle" aria-label="视障辅助说明">
+    拍照或从相册选择图片，上传后识别全部文字并输出结果。
+  </view>
+
+  <view class="hero-card stack" style="margin-top: 24rpx;">
+    <button class="btn btn-primary" aria-label="拍照识别" bindtap="chooseFromCamera">拍照识别</button>
+    <button class="btn btn-secondary" aria-label="从相册选择" bindtap="chooseFromAlbum">从相册选择</button>
+  </view>
+
+  <view class="card stack" style="margin-top: 24rpx;">
+    <view class="section-title">识别结果</view>
+    <view class="muted" aria-label="文字识别状态">{{ocrStatus}}</view>
+    <view class="result-box" aria-label="文字识别结果">{{recognizedText}}</view>
+  </view>
+
+  <view class="card stack" style="margin-top: 24rpx;">
+    <view class="section-title">语音状态</view>
+    <view class="result-box" aria-label="语音合成状态">{{speechStatus}}</view>
+  </view>
+</view>

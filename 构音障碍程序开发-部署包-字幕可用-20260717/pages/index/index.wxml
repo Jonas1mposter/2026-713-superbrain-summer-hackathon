@@ -1,0 +1,14 @@
+<view class="simple-page home-page">
+  <view class="home-brand">
+    <view class="brand-mark">共</view>
+    <view class="simple-brand-name">共鸣</view>
+    <view class="simple-brand-subtitle">让表达被听见</view>
+  </view>
+
+  <button class="start-button" bindtap="goSpeech" aria-label="开始表达">
+    <text class="start-button-label">开始表达</text>
+    <text class="start-button-line"></text>
+  </button>
+
+  <view class="home-foot">实时语音字幕</view>
+</view>

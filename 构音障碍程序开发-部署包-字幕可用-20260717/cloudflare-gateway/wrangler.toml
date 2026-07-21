@@ -1,0 +1,15 @@
+name = "resonance-bytedance-gateway"
+main = "src/index.js"
+compatibility_date = "2026-07-17"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "CAPTION_ROOMS"
+class_name = "CaptionRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CaptionRoom"]
+
+[observability]
+enabled = true

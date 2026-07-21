@@ -1,0 +1,8 @@
+/* Uses global styles */
+
+.share-qr {
+  width: 520rpx;
+  height: 520rpx;
+  align-self: center;
+  background: #ffffff;
+}

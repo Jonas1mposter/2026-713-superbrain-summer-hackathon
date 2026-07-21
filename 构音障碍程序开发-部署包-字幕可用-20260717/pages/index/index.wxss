@@ -1,0 +1,81 @@
+.simple-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: calc(48rpx + env(safe-area-inset-top)) 40rpx calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f7fb;
+}
+
+.home-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 12vh;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 30rpx;
+  color: #ffffff;
+  background: #172033;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.simple-brand-name {
+  margin-top: 24rpx;
+  color: #172033;
+  font-size: 48rpx;
+  font-weight: 800;
+  letter-spacing: 6rpx;
+}
+
+.simple-brand-subtitle {
+  margin-top: 8rpx;
+  color: #8993a5;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.start-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 390rpx;
+  height: 390rpx;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #2563eb;
+  box-shadow: 0 24rpx 56rpx rgba(37, 99, 235, 0.24);
+}
+
+.start-button-label {
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.start-button-line {
+  width: 54rpx;
+  height: 4rpx;
+  margin-top: 18rpx;
+  border-radius: 4rpx;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.home-foot {
+  color: #a2aaba;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}

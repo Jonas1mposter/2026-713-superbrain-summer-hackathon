@@ -1,0 +1,5 @@
+numpy>=1.24,<3
+python-dotenv>=1.0,<2
+requests>=2.31,<3
+websocket-client>=1.7,<2
+sounddevice>=0.4.6,<1

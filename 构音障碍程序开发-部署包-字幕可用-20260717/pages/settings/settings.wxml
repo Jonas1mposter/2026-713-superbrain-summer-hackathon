@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="brand-row">
+    <view>
+      <view class="brand-name">显示设置</view>
+      <view class="brand-subtitle">让阅读和操作更轻松</view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">字幕字号</view>
+    <view class="option-row">
+      <button class="option {{settings.fontSize === 'medium' ? 'option-active' : ''}}" data-value="medium" bindtap="setFontSize">标准</button>
+      <button class="option {{settings.fontSize === 'large' ? 'option-active' : ''}}" data-value="large" bindtap="setFontSize">大</button>
+      <button class="option {{settings.fontSize === 'xlarge' ? 'option-active' : ''}}" data-value="xlarge" bindtap="setFontSize">特大</button>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">字幕显示</view>
+    <view class="option-row">
+      <button class="option {{settings.captionMode === 'sentence' ? 'option-active' : ''}}" data-value="sentence" bindtap="setCaptionMode">整句</button>
+      <button class="option {{settings.captionMode === 'scroll' ? 'option-active' : ''}}" data-value="scroll" bindtap="setCaptionMode">滚动</button>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="setting-line">
+      <view>
+        <view class="setting-title">增强对比度</view>
+        <view class="muted setting-desc">提高字幕和按钮的辨识度</view>
+      </view>
+      <switch checked="{{settings.highContrast}}" bindchange="toggleContrast" color="#2563eb" />
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="setting-line">
+      <view>
+        <view class="setting-title">演示模式</view>
+        <view class="muted setting-desc">真实 ASR 服务接入前，用本地模拟结果跑通流程</view>
+      </view>
+      <switch checked="{{settings.demoMode}}" bindchange="toggleDemo" color="#2563eb" />
+    </view>
+  </view>
+
+  <view class="card section note-card">
+    <view class="section-title">第一天版本范围</view>
+    <view class="muted" style="margin-top: 12rpx;">当前版本只保存短语和纠错规则，不上传录音，也不默认朗读。真实 ASR 接入后保留这些设置和数据结构。</view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+<view class="subtitle-page {{highContrast ? 'high-contrast' : ''}} {{fontClass}}">
+  <view class="subtitle-header">
+    <view class="live-indicator {{recording ? 'live-indicator-on' : ''}}"></view>
+    <view class="subtitle-mode">{{recording ? '实时字幕' : '准备表达'}}</view>
+  </view>
+
+  <view class="subtitle-screen">
+    <view class="subtitle-text {{partialText ? '' : 'subtitle-empty'}}">{{partialText}}</view>
+  </view>
+
+  <button class="subtitle-action {{recording ? 'subtitle-action-stop' : ''}}" bindtap="toggleRecording" aria-label="{{recording ? '停止表达' : '开始表达'}}">
+    <view class="subtitle-action-dot {{recording ? 'subtitle-action-square' : ''}}"></view>
+    <view class="subtitle-action-label">{{recording ? '停止' : '开始表达'}}</view>
+  </button>
+</view>

@@ -1,0 +1,25 @@
+<view class="screen">
+  <view class="title" aria-label="紧急求助标题">紧急求助</view>
+  <view class="subtitle" aria-label="紧急求助说明">
+    获取当前位置，生成求助链接，并把内容准备给你发送给紧急联系人。
+  </view>
+
+  <view class="hero-card stack" style="margin-top: 28rpx;">
+    <view class="section-title">紧急联系人</view>
+    <input class="input" aria-label="紧急联系人手机号输入框" placeholder="请输入手机号" value="{{contactPhone}}" bindinput="onContactInput" type="number" />
+    <button class="btn btn-warning" aria-label="保存紧急联系人手机号" bindtap="saveContact">保存手机号</button>
+  </view>
+
+  <view class="card stack" style="margin-top: 28rpx;">
+    <view class="section-title">求助状态</view>
+    <view class="muted" aria-label="状态文本">{{status}}</view>
+    <view class="result-box" aria-label="定位信息">位置：{{locationText}}</view>
+    <view class="result-box" aria-label="求助内容" style="word-break: break-all;">{{helpText}}</view>
+  </view>
+
+  <view class="stack" style="margin-top: 24rpx;">
+    <button class="btn btn-danger" aria-label="立即发送紧急求助" bindtap="runEmergency">立即求助</button>
+    <button class="btn btn-neutral" aria-label="复制求助内容" bindtap="copyHelpText">复制内容</button>
+    <button class="btn btn-secondary" aria-label="拨打紧急联系人电话" bindtap="callContact">拨打电话</button>
+  </view>
+</view>

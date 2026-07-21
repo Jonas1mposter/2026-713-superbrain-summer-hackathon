@@ -1,0 +1,37 @@
+<view class="screen">
+  <view class="title" aria-label="听障辅助标题">听障辅助</view>
+  <view class="subtitle" aria-label="听障辅助说明">
+    按下开始后收音并生成字幕。可调节字号并保存字幕图片。
+  </view>
+
+  <view class="hero-card stack" style="margin-top: 28rpx;">
+    <button class="btn btn-secondary" aria-label="开始语音转文字" bindtap="startRecord">开始字幕</button>
+    <button class="btn btn-neutral" aria-label="停止语音转文字" bindtap="stopRecord">停止识别</button>
+    <button class="btn btn-primary" aria-label="保存当前字幕为图片" bindtap="saveSubtitleImage">保存字幕</button>
+  </view>
+
+  <view class="card" style="margin-top: 28rpx;">
+    <view class="section-title">实时字幕</view>
+    <view class="muted" aria-label="识别状态">{{status}}</view>
+    <view class="result-box" id="subtitleBox" style="font-size: {{fontSize}}rpx; line-height: 1.7; margin-top: 16rpx;" aria-label="字幕内容">{{subtitleText}}</view>
+  </view>
+
+  <view class="card stack" style="margin-top: 28rpx;">
+    <view class="section-title">手动录入字幕</view>
+    <textarea
+      class="textarea"
+      aria-label="手动输入字幕内容"
+      placeholder="可在这里输入需要保存的字幕文本"
+      value="{{manualSubtitle}}"
+      bindinput="onManualSubtitleInput"
+    ></textarea>
+    <button class="btn btn-primary" aria-label="使用手动输入字幕" bindtap="useManualSubtitle">使用手动字幕</button>
+    <view class="chip-row">
+      <button class="chip chip-small" aria-label="设置字幕字体为小号" bindtap="setFontSmall">小号</button>
+      <button class="chip chip-medium" aria-label="设置字幕字体为中号" bindtap="setFontMedium">中号</button>
+      <button class="chip chip-large" aria-label="设置字幕字体为大号" bindtap="setFontLarge">大号</button>
+    </view>
+  </view>
+
+  <canvas canvas-id="subtitleCanvas" style="position: fixed; left: -9999px; top: -9999px; width: 700px; height: 900px;"></canvas>
+</view>

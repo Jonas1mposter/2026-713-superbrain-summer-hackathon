@@ -1,0 +1,9 @@
+{
+  "name": "vision-ai",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "baidu-aip-sdk": "^4.16.16",
+    "wx-server-sdk": "^3.0.1"
+  }
+}
