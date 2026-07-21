@@ -1,0 +1,13 @@
+name = "charity-backend"
+main = "src/index.ts"
+compatibility_date = "2024-10-22"
+
+# Cloudflare 全家桶：后端跑在 Workers 免费档（10 万请求/天，无休眠）。
+# 主题确定后如需数据库，在此绑定 D1 / KV / R2，例如：
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "charity"
+# database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+#
+# 并在 src/data/repository.ts 中按 binding 实现具体数据源。

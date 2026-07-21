@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.wrangler/
+
+# 本地环境变量（可能含密钥，勿提交）
+backend/.dev.vars
+# Cloudflare API Token 保密文件（部署时本地读取，用完即删，勿提交）
+.cloudflare-token
+cloudflare-token.secret
+
+# 系统/编辑器
+.DS_Store
+*.local
+.vscode/
+.idea/

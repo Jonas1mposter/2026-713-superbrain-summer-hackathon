@@ -1,0 +1,16 @@
+name = "charity-frontend"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-10-22"
+# Cloudflare 全家桶：前端用 Pages 托管（带宽基本不限额）
+# 部署：npx wrangler pages deploy dist
+# AI 加权：用 Cloudflare Workers AI（keyless），路由里通过 ctx.env.AI 调用
+# 若账户未开通 Workers AI，env.AI 为 undefined，匹配会自动回退默认权重（demo 不崩）
+[ai]
+binding = "AI"
+
+# D1 持久化：matches（审核队列）+ history（AI 加权闭环的历史样本）+ daily_password（每日管理员强密码）
+# + accounts（学生/导师白名单，跨 isolate 一致）+ login_attempts（登录失败锁定）
+[[d1_databases]]
+binding = "DB"
+database_name = "charity-db"
+database_id = "538473cb-e4be-4310-91a0-bd3175735bc8"
