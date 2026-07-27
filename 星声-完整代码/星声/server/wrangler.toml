@@ -1,0 +1,15 @@
+# 星声 · Cloudflare Worker 配置
+
+name = "xingsheng-api"
+main = "index.ts"
+compatibility_date = "2024-09-23"
+account_id = "3203e1493111619780be9456064df489"
+
+# KV 命名空间绑定
+[[kv_namespaces]]
+binding = "XS_USERS"
+id = "044d4c00e77a4ce8bd0f0744e8a3e14c"
+
+[[kv_namespaces]]
+binding = "XS_SESSIONS"
+id = "20e5b19ab7f14d45ad325c7687db96ec"

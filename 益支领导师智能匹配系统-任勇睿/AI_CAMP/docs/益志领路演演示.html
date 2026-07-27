@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>益志领 · 导师匹配系统 | 路演演示</title>
+<style>
+  :root{--bg:#FAF8F3;--bg2:#F4EFE4;--brand:#2E6B5E;--brand2:#214F60;--brand-l:#3A8275;--gold:#C9A227;--gold-l:#E0B84A;--ink:#1F2A2E;--muted:#5E6B6A;--line:#E7DFCF;--good:#2E8B57;--bad:#BE5439;--card:#fff;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;font-family:var(--sans);color:var(--ink);background:linear-gradient(135deg,var(--bg),var(--bg2));overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:6vh 7vw;text-align:center;overflow:auto;}
+  .slide.active{display:flex;animation:fade .4s;}
+  @keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  h1{font-family:var(--serif);font-size:clamp(34px,5.2vw,64px);color:var(--brand);margin-bottom:14px;line-height:1.25;letter-spacing:1px;}
+  h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,42px);color:var(--ink);margin-bottom:20px;}
+  h3{font-size:clamp(16px,1.9vw,22px);color:var(--brand2);margin-bottom:8px;font-weight:700;}
+  p,.t{font-size:clamp(15px,1.85vw,21px);line-height:1.75;color:var(--ink);max-width:900px;}
+  .muted{color:var(--muted);font-size:.85em;}
+  .gold{color:var(--gold);font-weight:700;}
+  .brand{color:var(--brand);font-weight:700;}
+  .badge{display:inline-block;padding:5px 16px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;margin-bottom:14px;letter-spacing:.5px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%;max-width:1040px;margin-top:12px;}
+  .card{background:var(--card);border-radius:16px;padding:18px 16px;box-shadow:0 10px 28px rgba(33,79,96,.12);border:1px solid var(--line);text-align:left;}
+  .card .t{font-size:15px;}
+  .bad-card{border-color:#E8C4B8;background:#FBF0EC;}
+  .good-card{border-color:#BFE3CE;background:#F0F8F3;}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;max-width:960px;margin-top:10px;}
+  @media(max-width:680px){.vs{grid-template-columns:1fr;}}
+  .quote{background:var(--brand2);color:#fff;border-radius:22px;padding:34px 30px;max-width:880px;box-shadow:0 14px 36px rgba(33,79,96,.28);}
+  .quote p{color:#fff;font-family:var(--serif);font-size:clamp(20px,2.7vw,32px);line-height:1.65;}
+  .quote .gold{color:var(--gold-l);}
+  .timeline{display:flex;gap:10px;width:100%;max-width:1040px;margin-top:16px;}
+  .tl{flex:1;background:var(--card);border-radius:14px;padding:14px 10px;box-shadow:0 8px 20px rgba(33,79,96,.1);border-top:5px solid var(--brand);}
+  .tl .num{font-family:var(--serif);font-size:24px;color:var(--brand);font-weight:700;}
+  .tl .lab{font-size:13px;color:var(--muted);margin:4px 0;}
+  .tl .dur{font-weight:700;color:var(--ink);font-size:14px;}
+  .tip{display:inline-block;background:#FBF6E8;border:1px dashed var(--gold);color:#7a6418;padding:8px 14px;border-radius:10px;font-size:14px;margin-top:14px;max-width:900px;line-height:1.6;}
+  ol.steps{counter-reset:s;text-align:left;max-width:880px;list-style:none;}
+  ol.steps li{counter-increment:s;padding:11px 0 11px 44px;position:relative;font-size:clamp(15px,1.7vw,18px);line-height:1.6;}
+  ol.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;background:var(--brand);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+  .stats{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+  .stat{background:var(--card);border-radius:16px;padding:18px 24px;box-shadow:0 8px 22px rgba(33,79,96,.1);border-bottom:4px solid var(--gold);}
+  .stat .n{font-family:var(--serif);font-size:clamp(28px,3.5vw,42px);color:var(--brand);font-weight:700;}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:2px;}
+  .nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.94);padding:7px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:50;}
+  .nav button{border:none;background:var(--brand);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;}
+  .nav button:hover{background:var(--brand-l);}
+  .nav .pg{font-size:14px;color:var(--ink);font-weight:600;min-width:60px;text-align:center;}
+  .emoji{font-size:clamp(40px,6vw,66px);margin-bottom:8px;}
+  .credit{position:fixed;top:14px;right:18px;font-size:12px;color:var(--muted);z-index:50;}
+  .seedling{display:inline-block;color:var(--gold);}
+</style>
+</head>
+<body>
+<div class="credit">益志领 · 导师匹配系统 · Demo Day</div>
+<div class="deck" id="deck">
+
+<section class="slide active">
+  <div class="emoji"><span class="seedling">🌱</span></div>
+  <span class="badge">AI For Good · Demo Day</span>
+  <h1>益志领 · 导师匹配系统</h1>
+  <p class="t" style="font-size:clamp(18px,2.3vw,27px);font-family:var(--serif);">让每一份善意,被<span class="gold">高效而温暖</span>地传递</p>
+  <p class="muted" style="margin-top:22px;">上海益志领公益基金会</p>
+</section>
+
+<section class="slide">
+  <span class="badge">① Why · 一个具体的人</span>
+  <h2>先讲一个孩子</h2>
+  <p class="t" style="font-size:clamp(18px,2.2vw,25px);font-family:var(--serif);line-height:1.8;">"小宇,15 岁,父亲入狱、母亲改嫁,跟着爷爷奶奶在四川县城长大。他成绩不错,对互联网充满好奇——<span class="brand">但身边没有任何人,能告诉他外面的世界是什么样。</span>"</p>
+  <div class="tip">这不是"困境青少年"四个字,是一个具体的人,一个具体的画面。</div>
+</section>
+
+<section class="slide">
+  <span class="badge">① Why · 痛点</span>
+  <h2>善意很多,但够不到他</h2>
+  <div class="vs">
+    <div class="card bad-card"><span class="badge" style="background:var(--bad);">🚫 这边</span><p class="t"><b>数以千万计的困境青少年</b>(事实孤儿、留守儿童)——渴望一个能指点方向的导师,却求而不得。</p></div>
+    <div class="card good-card"><span class="badge" style="background:var(--good);">✅ 那边</span><p class="t"><b>数以万计的 500 强 / 名校导师</b>愿意做公益——却"找不到对的孩子、管不过来、看不到反馈"。</p></div>
+  </div>
+  <p class="t" style="margin-top:18px;">中间缺一座<span class="brand">桥</span>。</p>
+</section>
+
+<section class="slide">
+  <span class="badge">英雄之旅 · 召唤</span>
+  <h2>基金会来找我们</h2>
+  <p class="t">上海益志领公益基金会找到我们:<br>能不能用 AI,让每一份导师的善意,<span class="brand">精准、高效、温暖</span>地送到最需要的孩子身边?</p>
+  <div class="quote" style="margin-top:22px;"><p>"我们没有犹豫,—— <span class="gold">于是就动手了。</span>"</p></div>
+</section>
+
+<section class="slide">
+  <span class="badge">② What · 产品亮点</span>
+  <h2>AI 六维智能匹配</h2>
+  <p class="t">不是随机分配,是像推荐算法一样,<span class="brand">找到最契合的那一位</span>。</p>
+  <div class="cards">
+    <div class="card"><h3>行业 / 方向</h3><p class="t">导师行业 ↔ 学生兴趣</p></div>
+    <div class="card"><h3>能力 - 需求</h3><p class="t">职业规划 / 学业 / 心理</p></div>
+    <div class="card"><h3>服务类型</h3><p class="t">线上沟通 / 线下活动</p></div>
+    <div class="card"><h3>地区 / 偏好</h3><p class="t">地域 + 同性别偏好</p></div>
+    <div class="card"><h3>性格契合</h3><p class="t">内向 / 外向搭配</p></div>
+    <div class="card"><h3>画像标签</h3><p class="t">综合画像加权</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="badge">② How · 全链路</span>
+  <h2>飞书集成 + 导师发展体系</h2>
+  <div class="cards">
+    <div class="card"><h3>📱 飞书全链路通知</h3><p class="t">报名 → 审核 → 配对 → 课程 → 活动,全程自动飞书通知导师与学生</p></div>
+    <div class="card"><h3>🏅 L1 / L2 / L3 发展</h3><p class="t">新锐 / 资深 / 首席导师体系 + 荣誉证书自动生成</p></div>
+    <div class="card"><h3>📊 数据多维表格</h3><p class="t">导师/学生/配对数据实时同步飞书,基金会一目了然</p></div>
+  </div>
+  <div class="tip">💡 导师只管辅导,流程的事交给系统——公益也能专业、可持续。</div>
+</section>
+
+<section class="slide">
+  <span class="badge">产品演示</span>
+  <h2>看它怎么跑</h2>
+  <ol class="steps">
+    <li>学生提交需求 → <span class="brand">AI 秒级匹配 Top 5 导师</span>(六维打分 + 匹配理由)</li>
+    <li>管理员审核报名 → 飞书通知导师"初筛通过"</li>
+    <li>正式配对 → 安排课程 → 师生双方飞书收到通知</li>
+    <li>导师累计服务 → 评定 L1/L2/L3 → <span class="gold">生成荣誉证书</span></li>
+  </ol>
+  <div class="tip">🌐 线上 Demo:<b>http://101.37.168.223</b> · 现场实跑(登录密码现场告知)</div>
+</section>
+
+
+<section class="slide">
+  <span class="badge">现在</span>
+  <h2>从一个想法,到一套跑起来的系统</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">10</div><div class="l">位志愿导师(L1/L2/L3)</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">位困境学生</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">维 AI 匹配</div></div>
+    <div class="stat"><div class="n">全链路</div><div class="l">飞书已集成</div></div>
+  </div>
+  <p class="t" style="margin-top:22px;">已在基金会服务器<span class="brand">正式上线运行</span>。</p>
+</section>
+
+<section class="slide">
+  <span class="badge">④ End · 升华</span>
+  <div class="quote">
+    <p>"让每一份善意,被<span class="gold">高效而温暖</span>地传递。<br><br>AI for Good ——<br>不是用 AI 做好事,是<span class="gold">让 AI 走向那些被忽略的人</span>。"</p>
+  </div>
+  <p class="t" style="margin-top:22px;">我们需要更多<span class="brand">志愿导师</span>。<br>如果你是 500 强 / 名校背景,愿意点亮一个孩子的路——<span class="gold">来找我们。</span></p>
+  <p class="muted" style="margin-top:18px;">益志领 · 导师匹配系统 ｜ 上海益志领公益基金会</p>
+</section>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)" aria-label="上一页">‹</button>
+  <span class="pg" id="pg">1 / 10</span>
+  <button onclick="go(1)" aria-label="下一页">›</button>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));document.getElementById('pg').textContent=(i+1)+' / '+slides.length;}
+  function go(d){show(i+d);}
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}});
+  show(0);
+</script>
+</body>
+</html>

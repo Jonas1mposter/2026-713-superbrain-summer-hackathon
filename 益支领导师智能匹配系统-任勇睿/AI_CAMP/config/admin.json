@@ -1,0 +1,5 @@
+{
+  "_说明": "管理端登录密码 + 审核(招募/证书)二级密码。请勿提交此文件(已在 .gitignore);可自行修改。",
+  "password": "yizhiling2026",
+  "audit_password": "2026"
+}

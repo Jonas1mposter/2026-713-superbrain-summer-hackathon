@@ -1,0 +1,61 @@
+{
+  "S001": {
+    "student": {
+      "grade": "高一",
+      "region": "四川县城",
+      "gender": "女",
+      "interested_fields": [
+        "互联网",
+        "科技"
+      ],
+      "needs": [
+        "职业启蒙"
+      ],
+      "personality": "内向"
+    },
+    "matches": [
+      {
+        "rank": 1,
+        "mentor_id": "M007",
+        "scores": {
+          "industry": 1.0,
+          "need": 1.0,
+          "service": 0.667,
+          "region": 1.0,
+          "personality": 0.8,
+          "profile": 0.0,
+          "total": 0.89
+        },
+        "reason": "推荐 M007：行业方向契合（互联网）；擅长主题可覆盖需求（职场发展规划、面试技巧）；可提供服务：线上沟通、线下活动；地区匹配（成都）。综合得分 0.89"
+      },
+      {
+        "rank": 2,
+        "mentor_id": "M001",
+        "scores": {
+          "industry": 1.0,
+          "need": 1.0,
+          "service": 0.667,
+          "region": 0.6,
+          "personality": 0.8,
+          "profile": 0.0,
+          "total": 0.83
+        },
+        "reason": "推荐 M001：行业方向契合（互联网）；擅长主题可覆盖需求（大学生职场发展规划、面试技巧）；可提供服务：线上沟通、线下活动。综合得分 0.83"
+      },
+      {
+        "rank": 3,
+        "mentor_id": "M005",
+        "scores": {
+          "industry": 1.0,
+          "need": 1.0,
+          "service": 0.333,
+          "region": 0.3,
+          "personality": 0.6,
+          "profile": 0.333,
+          "total": 0.7417
+        },
+        "reason": "推荐 M005：行业方向契合（科技）；擅长主题可覆盖需求（程序员职业发展、技术入门）。综合得分 0.74"
+      }
+    ]
+  }
+}

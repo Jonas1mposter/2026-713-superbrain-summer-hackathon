@@ -1,0 +1,12 @@
+{
+  "app_id": "cli_aadc472ba6b8dbb3",
+  "app_secret": "REDACTED_APP_SECRET",
+  "base_url": "https://bcn76mxft81p.feishu.cn",
+  "group_chat_id": "",
+  "group_webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/64c1ea3b-c952-4c94-aea3-8961d5b654bf",
+  "tables": {
+    "mentor": {"app_token": "RxIlbC2vlaxcnCsBoYScg8Dln7c", "table_id": "tblcpizVq33y65Ki"},
+    "student": {"app_token": "P7GDbh06zaZEdOseNBtcE08znWc", "table_id": "tbl6ShPvo4S1PVGz"},
+    "match": {"app_token": "QkpnbWaxoax8igsV9YOcMr5cnAh", "table_id": "tbl5CZdt2ZSiLpeu"}
+  }
+}
