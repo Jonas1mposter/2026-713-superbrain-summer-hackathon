@@ -1,0 +1,4 @@
+window.SUPABASE_CONFIG = {
+url: 'https://huztybiyvlwpjzvmvwnb.supabase.co',
+anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1enR5Yml5dmx3cGp6dm12d25iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxOTM5MTcsImV4cCI6MjA5OTc2OTkxN30.dwYsf7ay8Ah9qixitHF_EhPV7gZnZAJ4i9k_3P_JMSs',
+};

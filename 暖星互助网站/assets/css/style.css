@@ -1,0 +1,842 @@
+/* =========================================================
+   暖星互助 · 自定义样式
+   说明：Tailwind 负责大部分布局，这里处理无障碍与细节样式。
+   ========================================================= */
+
+/* ---------- 基础字号（随无障碍「字号」切换缩放） ---------- */
+html { font-size: 17px; }                 /* 默认偏大，照顾感官敏感与阅读困难 */
+html[data-fontsize="small"]  { font-size: 15px; }
+html[data-fontsize="normal"] { font-size: 17px; }
+html[data-fontsize="large"]  { font-size: 20px; }
+html[data-fontsize="xlarge"] { font-size: 23px; }
+
+body { line-height: 1.75; }               /* 宽松行距，降低阅读压迫感 */
+
+/* ---------- 关闭动画模式（感官敏感人群友好） ---------- */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* 全局：不使用会闪烁、刺眼的动画 */
+@keyframes gentle-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: gentle-fade 0.4s ease both; }
+
+/* ---------- 导航链接（浅色头部，备用） ---------- */
+.nav-link {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  color: #4A4541;
+  transition: background-color .2s, color .2s;
+}
+.nav-link:hover { background: #E7EEDF; color: #6F8463; }
+.nav-link.active { background: #8DA47E; color: #fff; }
+
+/* ---------- 深色机构风格导航（UN 风格） ---------- */
+.bg-nav-dark { background-color: #3D4550; }
+.a11y-bar-btn {
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08);
+  color: #FBF7F2;
+  font-size: .8rem;
+  transition: background-color .2s, border-color .2s;
+}
+.a11y-bar-btn:hover { background: rgba(255,255,255,.18); }
+.a11y-bar-btn[aria-pressed="true"] { background: #8DA47E; border-color: #8DA47E; color: #fff; }
+.lang-select {
+  padding: 0.15rem 1.4rem 0.15rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,.25);
+  background-color: rgba(255,255,255,.08);
+  color: #FBF7F2;
+  font-size: .8rem;
+  line-height: 1.4;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path d='M1 3l4 4 4-4' fill='none' stroke='%23FBF7F2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  transition: background-color .2s, border-color .2s;
+}
+.lang-select:hover { background-color: rgba(255,255,255,.18); }
+.lang-select:focus { outline: 2px solid #8DA47E; outline-offset: 1px; }
+.lang-select option { color: #4A4541; background: #FDFAF6; }
+.nav-dark-link {
+  display: flex; align-items: center;
+  height: 100%; padding: 0 .9rem;
+  color: #F3E9DD;
+  font-size: .95rem;
+  transition: background-color .2s, color .2s;
+}
+.nav-dark-link:hover { background: rgba(255,255,255,.10); color: #fff; }
+.nav-dark-link.active { background: #8DA47E; color: #fff; }
+
+/* ---------- Hero：编辑感 — 左侧文字 40% / 右侧大幅暖照 60% ---------- */
+.hero-section {
+  display: grid; grid-template-columns: 1fr; gap: 2rem;
+  margin: 1rem 0 3.5rem; padding: 1.5rem 0;
+}
+@media (min-width: 768px) {
+  .hero-section { grid-template-columns: 42% 58%; align-items: center; gap: 3rem; }
+}
+.hero-section .hero-img { margin: 0; }
+.hero-section .hero-img img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; }
+.hero-title-line {
+  width: 3rem; height: 3px; background: #8DA47E; border-radius: 2px; margin-bottom: .75rem;
+}
+.section-title {
+  font-size: 1.25rem; font-weight: 700; color: #3D4550;
+  border-left: 4px solid #8DA47E; padding-left: .75rem; margin: 2rem 0 1rem;
+}
+
+/* ---------- 无障碍工具条按钮 ---------- */
+.a11y-btn {
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid #ECE3D8;
+  background: #fff;
+  color: #4A4541;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.a11y-btn:hover { background: #F3E9DD; }
+.a11y-btn[aria-pressed="true"] { background: #8DA47E; color: #fff; border-color: #8DA47E; }
+
+/* ---------- 通用卡片 ---------- */
+.card {
+  background: #FDFAF6;
+  border: 1px solid #ECE3D8;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover { box-shadow: 0 8px 24px rgba(141,164,126,.12); }
+
+/* 柔和按钮 — 精炼为2级：主按钮(陶土实心) + 次按钮(描边) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  padding: .6rem 1.4rem; border-radius: 9999px; font-weight: 500;
+  cursor: pointer; border: 1px solid transparent; transition: background-color .2s, transform .1s, border-color .2s, color .2s;
+  font-size: .95rem; letter-spacing: .02em;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: #B85C3C; color: #fff; }
+.btn-primary:hover { background: #9F4A2E; }
+.btn-soft, .btn-ghost { background: transparent; color: #6F8463; border-color: #8DA47E; }
+.btn-soft:hover, .btn-ghost:hover { background: #E7EEDF; border-color: #6F8463; }
+.btn-peach { background: transparent; color: #B85C3C; border-color: #B85C3C; }
+.btn-peach:hover { background: #F0D9CC; border-color: #9F4A2E; }
+
+/* 编辑感衬线大标题（首页 Hero 用） */
+.hero-serif {
+  font-family: "Noto Serif SC", "Songti SC", STSong, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.25;
+  color: #2E2A26;
+  letter-spacing: -0.01em;
+}
+.hero-serif em {
+  font-style: normal;
+  color: #B85C3C;
+}
+
+/* Hero 标题下短陶土色横线（签名元素） */
+.accent-line {
+  width: 2.4rem; height: 3px; background: #B85C3C; border-radius: 1px; margin: 1.2rem 0 1.4rem;
+}
+
+/* 文本型链接按钮（"遇到紧急情况 →"） */
+.link-arrow {
+  display: inline-flex; align-items: center; gap: .35rem;
+  color: #7E756A; font-size: .95rem; text-decoration: none;
+  border-bottom: 1px solid transparent; padding: .2rem 0;
+  transition: color .2s, border-color .2s;
+}
+.link-arrow:hover { color: #B85C3C; border-bottom-color: #B85C3C; }
+
+/* 编号故事卡片（编辑感，参考图样式） */
+.story-card {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.8rem;
+  background: #FDFAF4;
+  border-top: 1px solid #E5DACA;
+  display: flex; flex-direction: column; min-height: 180px;
+  transition: background-color .2s;
+}
+.story-card:hover { background: #F0E6D8; }
+.story-num {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #B85C3C;
+  margin-bottom: .8rem;
+  letter-spacing: .08em;
+}
+.story-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2E2A26;
+  line-height: 1.5;
+  margin-bottom: .35rem;
+}
+.story-sub {
+  font-size: .85rem;
+  color: #7E756A;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+.story-more {
+  align-self: flex-start;
+  color: #B85C3C; font-size: .9rem;
+  display: inline-flex; align-items: center; gap: .25rem;
+}
+
+/* 标签 */
+.tag { display:inline-block; font-size:.8rem; padding:.15rem .6rem; border-radius:9999px; background:#F3E9DD; color:#8A8178; }
+
+/* 分页按钮 */
+.page-btn { min-width: 2.2rem; height: 2.2rem; border-radius: .6rem; border:1px solid #ECE3D8; background:#fff; }
+.page-btn[disabled] { opacity:.4; cursor:not-allowed; }
+.page-btn.active { background:#8DA47E; color:#fff; border-color:#8DA47E; }
+
+/* 表单输入 */
+.field { width:100%; padding:.6rem .8rem; border:1px solid #ECE3D8; border-radius:.8rem; background:#fff; color:#4A4541; }
+.field:focus { outline:2px solid #8DA47E; outline-offset:1px; }
+
+/* 素材卡片 SVG 容器 */
+.svg-card { width:100%; aspect-ratio: 4/3; border-radius:1rem; overflow:hidden; background:#F3E9DD; }
+
+/* 滚动条柔和化 */
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-thumb { background:#D8CDBE; border-radius:9999px; }
+
+/* =========================================================
+   首页双模式（访客 / 儿童）
+   ========================================================= */
+/* 顶部模式切换（扁平化标签页，适配新机构风格） */
+.mode-btn {
+  padding: .5rem 1.15rem; color: #4A4541;
+  font-weight: 600; transition: background-color .2s, color .2s;
+}
+.mode-btn.active { background: #3D4550; color: #fff; }
+.mode-btn:not(.active):hover { background: #F3E9DD; }
+
+/* 儿童模式：放宽到接近 1920，浅奶白 + 淡青渐变，宽松留白 */
+#app.child-page { max-width: 1920px; }
+.child-wrap {
+  position: relative; min-height: calc(100vh - 220px);
+  background: linear-gradient(180deg, #FBF7F2 0%, #EAF3F2 100%);
+  border-radius: 1.5rem; padding: 1.5rem; overflow: hidden;
+}
+.child-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; }
+
+/* 金币：浅黄云朵硬币 + 数值，悬浮右上 */
+.coin-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: #fff; border: 1px solid #ECE3D8; border-radius: 9999px;
+  padding: .35rem .9rem; font-weight: 700; color: #B98E2A;
+  box-shadow: 0 4px 14px rgba(0,0,0,.04);
+}
+
+/* 中部：欢迎区 */
+.child-center {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .5rem; padding: 3.5rem 1rem; position: relative; z-index: 2;
+}
+/* 角落：我的绘画作品发布 */
+.draw-fab {
+  position: absolute; right: 1.5rem; bottom: 1.5rem; z-index: 3;
+  background: #E3B7A0; color: #fff; border: none; border-radius: 9999px;
+  padding: .85rem 1.3rem; font-weight: 700; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(227,183,160,.35); transition: background-color .2s;
+}
+.draw-fab:hover { background: #D6A489; }
+
+/* 作品墙 */
+.works-section { margin-top: 1.5rem; position: relative; z-index: 2; }
+.works-title { font-weight: 700; margin-bottom: .8rem; }
+.works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+.work-card { background: #fff; border: 1px solid #ECE3D8; border-radius: 1.25rem; overflow: hidden; }
+.work-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; image-rendering: -webkit-optimize-contrast; }
+.work-card figcaption { padding: .55rem .7rem .7rem; font-size: .82rem; color: #8A8178; display: flex; flex-direction: column; gap: .35rem; }
+.work-name { font-weight: 700; color: #5C5249; font-size: .92rem; }
+.work-tag { align-self: flex-start; font-size: .7rem; padding: .15rem .55rem; border-radius: 999px; background: #EAF3F2; color: #5E8B86; }
+.work-tag.game { background: #E7EFE2; color: #6F8463; }
+.work-tag.story { background: #F3EDE3; color: #A9876A; }
+.work-intro { font-size: .78rem; color: #9A928A; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.work-intro.expanded { -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+.intro-toggle { align-self: flex-start; background: none; border: none; padding: 0; margin-top: -.1rem; font-size: .72rem; font-weight: 600; color: #B85C3C; cursor: pointer; }
+.intro-toggle:hover { text-decoration: underline; }
+.work-author { align-self: flex-start; font-size: .7rem; color: #B7AEA4; }
+/* 创作类型单选（柔和大圆角） */
+.create-type { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .8rem; border-radius: 999px; background: #fff; border: 1px solid #E3D9CC; font-size: .88rem; color: #6B635B; cursor: pointer; }
+.create-type:has(input:checked) { background: #EAF3F2; border-color: #BFD9D5; color: #3F6B66; }
+
+/* 「玩一玩」按钮（作品广场里的游戏） */
+.play-btn { align-self: flex-start; margin-top: .15rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid #8DA47E; background: transparent; color: #6F8463; font-size: .82rem; font-weight: 500; cursor: pointer; transition: background-color .2s, color .2s; }
+.play-btn:hover { background: #8DA47E; color: #fff; }
+.play-btn:active { transform: scale(.97); }
+.iterate-btn { align-self: flex-start; padding: .35rem .8rem; border-radius: 999px; border: 1px solid #E3B7A0; background: #F6E7DE; color: #C97D5E; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.iterate-btn:hover { background: #E3B7A0; color: #fff; }
+
+/* 游戏运行弹窗（iframe 渲染儿童上传的 HTML 小游戏） */
+.play-modal {
+  width: calc(100vw - 2rem); max-width: calc(100vw - 2rem);
+  height: calc(100vh - 2rem); max-height: calc(100vh - 2rem);
+  display: flex; flex-direction: column; overflow: hidden; padding: 1rem 1.25rem;
+}
+.game-frame-wrap { flex: 1 1 auto; min-height: 0; margin-top: .25rem; border: 1px solid #E3D9CC; border-radius: 1rem; overflow: hidden; background: #fff; }
+.game-frame { width: 100%; height: 100%; min-height: 0; border: 0; display: block; }
+
+/* 创作指导卡片（PDF 手册入口 + 步骤） */
+.guide-card { background: #fff; border: 1px solid #E3D9CC; border-radius: 1.25rem; padding: 1rem 1.1rem; margin-bottom: 1.2rem; }
+.guide-head { display: flex; gap: .7rem; align-items: flex-start; }
+.guide-emoji { font-size: 1.8rem; line-height: 1; }
+.guide-title { font-weight: 700; color: #5C5249; font-size: 1.05rem; }
+.guide-sub { font-size: .82rem; color: #9A928A; margin-top: .15rem; }
+.guide-steps { margin: .8rem 0 .9rem 1.1rem; padding: 0; list-style: decimal; color: #6B635B; font-size: .85rem; line-height: 1.7; }
+.guide-steps li::marker { color: #8DA47E; font-weight: 700; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.guide-tip { font-size: .76rem; color: #A9876A; flex: 1; min-width: 200px; }
+.btn-sm { padding: .35rem .8rem; font-size: .82rem; }
+
+/* 装饰：柔和云朵与小动物（静态、低对比、无动画） */
+.cloud-deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.cloud-deco .cloud { position: absolute; opacity: .7; }
+.cloud-deco .c1 { top: 6%; left: -30px; width: 160px; }
+.cloud-deco .c2 { top: 26%; right: -20px; width: 210px; opacity: .5; }
+.animals { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.animals svg { position: absolute; opacity: .85; }
+.animals svg:nth-child(1) { bottom: 16%; left: 4%; }
+.animals svg:nth-child(2) { top: 38%; right: 6%; }
+
+/* 通用弹窗（圆角、无尖锐边） */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(74,69,65,.35);
+  display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 60;
+}
+.modal-box {
+  background: #FDFAF6; border-radius: 1.5rem; padding: 1.5rem;
+  width: 100%; max-width: 560px; max-height: 88vh; overflow: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,.18);
+}
+.modal-close {
+  width: 2rem; height: 2rem; border-radius: 9999px;
+  border: 1px solid #ECE3D8; background: #fff; cursor: pointer; color: #4A4541;
+}
+.modal-close:hover { background: #F3E9DD; }
+
+/* =======================================================
+   柔和照片：丰富但不刺眼、不闪烁（适配感官敏感人群）
+   - 统一压低饱和度 + 暖色叠层
+   - 仅在允许动效时，悬停极轻缓放大（非闪烁）
+   ======================================================= */
+.photo-frame {
+  position: relative; overflow: hidden;
+  border-radius: 1.25rem; background: #EFE7DB;
+  box-shadow: 0 8px 22px rgba(150,135,115,.14);
+}
+.photo-frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(251,247,242,0) 55%, rgba(141,164,126,.10) 100%);
+}
+.photo {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  /* 饱和度与对比度保持原图锐利，不再压灰 */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transition: transform .45s ease, filter .3s ease;
+}
+/* 关闭动画时：彻底禁用任何变换/过渡 */
+html[data-motion="off"] .photo { transition: none; }
+/* 仅在允许动效时，悬停轻缓放大（非闪烁、非刺眼） */
+html:not([data-motion="off"]) .photo-frame:hover .photo { transform: scale(1.03); }
+
+/* 首页：温暖瞬间照片带 */
+.home-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.home-photos .photo-frame { aspect-ratio: 4 / 3; }
+
+/* 科普卡缩略图 */
+.sci-thumb { width: 100%; aspect-ratio: 16 / 9; margin-bottom: .9rem; }
+
+/* 机构卡片照片 */
+.org-photo { width: 100%; max-width: 520px; aspect-ratio: 16 / 10; object-fit: cover; margin: 0 auto .9rem; border-radius: .75rem; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; }
+
+/* 居家小游戏缩略图 */
+.mat-thumb { width: 100%; aspect-ratio: 16 / 9; margin-bottom: .8rem; }
+
+/* 应急：横幅照片 */
+.banner-photo { width: 100%; aspect-ratio: 21 / 9; margin: 1rem 0; image-rendering: -webkit-optimize-contrast; }
+
+/* 儿童模式：柔和照片格（低不透明度、克制） */
+.child-photos {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem;
+  padding: 0 1rem 1.5rem; position: relative; z-index: 2;
+}
+.child-photos .photo-frame { aspect-ratio: 1 / 1; opacity: .94; }
+
+/* =======================================================
+   夸夸墙（瀑布流卡片，逐条温柔浮现）
+   ======================================================= */
+.praise-wall {
+  columns: 1;
+  column-gap: 1rem;
+}
+@media (min-width: 640px)  { .praise-wall { columns: 2; } }
+@media (min-width: 1024px) { .praise-wall { columns: 3; } }
+.praise-card {
+  break-inside: avoid;
+  margin: 0 0 1rem;
+  border-radius: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(0,0,0,.04);
+  box-shadow: 0 4px 14px rgba(0,0,0,.05);
+}
+.praise-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4A4541;
+  letter-spacing: .01em;
+}
+
+/* =======================================================
+   语音系统（说话转文字 · 麦克风按钮）
+   配色沿用站点柔和色板：鼠尾草绿 + 柔桃（录音态）
+   ======================================================= */
+.voice-field { position: relative; }
+.voice-field > .field { padding-right: 3.2rem; }
+.voice-mic-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  height: 2.2rem;
+  padding: 0 .7rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line, #ECE3D8);
+  background: #E7EEDF;
+  color: #6F8463;
+  cursor: pointer;
+  font-size: .85rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform .15s ease, background .2s ease, color .2s ease;
+}
+.voice-mic-btn:hover { transform: scale(1.05); }
+.voice-mic-btn:focus-visible { outline: 2px solid #8DA47E; outline-offset: 2px; }
+.voice-mic-btn.recording {
+  background: #E3B7A0;
+  color: #fff;
+  border-color: #E3B7A0;
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 183, 160, .55); }
+  50%      { box-shadow: 0 0 0 10px rgba(227, 183, 160, 0); }
+}
+/* 关闭动画时，录音态也不闪烁，仅用颜色提示 */
+[data-motion="off"] .voice-mic-btn.recording { animation: none; }
+
+/* ---------- 虚拟人物 & 服装商店 ---------- */
+.char-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #E7EEDF 0%, #FDFAF6 100%);
+  border: 1px solid #ECE3D8;
+  border-radius: 1.25rem;
+  padding: 1rem;
+}
+.char-svg { width: 220px; height: 308px; }
+.mini-svg { width: 110px; height: 154px; }
+.char-name { margin-top: .5rem; font-weight: 600; color: #4A4541; }
+
+/* 标签页 */
+.char-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .25rem; }
+.char-tab {
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #ECE3D8;
+  background: #fff;
+  color: #4A4541;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.char-tab:hover { border-color: #8DA47E; }
+.char-tab.active { background: #8DA47E; color: #fff; border-color: #8DA47E; }
+
+/* 商店 / 衣橱网格 */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: .9rem;
+  margin-top: .5rem;
+}
+.wardrobe-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .8rem;
+  margin-top: .5rem;
+}
+.wardrobe-group { margin-top: 1rem; }
+.wardrobe-group h4 { font-weight: 600; color: #4A4541; margin-bottom: .25rem; }
+
+.shop-card {
+  background: #FDFAF6;
+  border: 1px solid #ECE3D8;
+  border-radius: 1rem;
+  padding: .75rem .5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+}
+.item-preview {
+  width: 110px;
+  height: 154px;
+  background: linear-gradient(180deg, #E7EEDF 0%, #FDFAF6 100%);
+  border-radius: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.item-name { font-weight: 600; font-size: .9rem; color: #4A4541; }
+.item-cat { font-size: .75rem; color: #8A8178; margin-bottom: .25rem; }
+.shop-card .btn { width: 100%; font-size: .85rem; padding: .4rem .5rem; }
+
+/* ---------- 做慈善 CTA（首页 / 关于页） ---------- */
+.charity-cta {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 1.5rem 0;
+  background: linear-gradient(135deg, #F6E7DE 0%, #FDFAF6 100%);
+  border: 1px solid #E3B7A0;
+}
+.charity-cta-emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(227,183,160,.35);
+}
+.charity-cta-body { flex: 1; }
+
+/* 儿童模式下的做慈善按钮 */
+.charity-kid-btn {
+  display: block;
+  text-align: center;
+  margin: 1.5rem auto 0;
+  max-width: 420px;
+  padding: .8rem 1rem;
+  border-radius: 999px;
+  background: #E3B7A0;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(227,183,160,.4);
+  transition: transform .15s ease, background .15s ease;
+}
+.charity-kid-btn:hover { background: #D49B82; transform: translateY(-2px); }
+
+/* ---------- 关于孤独症（介绍页） ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.about-card { height: 100%; }
+.about-card-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+.about-emoji { font-size: 1.6rem; line-height: 1; }
+.about-card-title { font-size: 1.05rem; font-weight: 600; color: #4A4541; }
+.about-card-body a.link,
+.about-card-body a { color: #8DA47E; text-decoration: underline; }
+.link { color: #8DA47E; text-decoration: underline; }
+
+/* ---------- AI 小课堂（儿童模式） ---------- */
+.ai-class-entry {
+  background: linear-gradient(135deg, #EAF3F2 0%, #FDFAF6 100%);
+  border: 1px solid #BFD8D2;
+}
+.ai-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.1rem;
+}
+.ai-level { height: 100%; display: flex; flex-direction: column; }
+.ai-level-head { display: flex; align-items: center; gap: .7rem; margin-bottom: .6rem; }
+.ai-level-emoji {
+  font-size: 1.8rem; line-height: 1;
+  width: 52px; height: 52px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #EAF3F2; border-radius: 50%;
+}
+.ai-level-title { font-size: 1.1rem; font-weight: 700; color: #4A4541; }
+.ai-level-reward { font-size: .8rem; color: #B98E2A; font-weight: 600; }
+.ai-level-desc { font-size: .88rem; line-height: 1.6; margin-bottom: .8rem; }
+
+/* 入门：拼词组合 */
+.ai-intro-builder { display: flex; flex-direction: column; gap: .7rem; }
+.ai-group-label { font-size: .82rem; font-weight: 600; color: #6F8463; margin-bottom: .35rem; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.word-chip {
+  border: 1px solid #CFE0D9;
+  background: #F4F9F7;
+  color: #4A4541;
+  border-radius: 999px;
+  padding: .35rem .8rem;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.word-chip:hover { transform: translateY(-1px); border-color: #8DA47E; }
+.word-chip.selected {
+  background: #8DA47E; color: #fff; border-color: #8DA47E;
+  box-shadow: 0 3px 10px rgba(141,164,126,.4);
+}
+.ai-prompt-box {
+  margin-top: .4rem;
+  background: #FBF7F0;
+  border: 1px dashed #E3B7A0;
+  border-radius: .75rem;
+  padding: .8rem;
+}
+.ai-prompt-text { font-size: .95rem; line-height: 1.6; color: #4A4541; min-height: 1.6em; }
+.ai-prompt-actions { display: flex; gap: .5rem; margin-top: .6rem; }
+
+/* 进阶：写提示词 */
+.ai-advanced .field { width: 100%; resize: vertical; }
+.ai-tips {
+  margin-top: .8rem;
+  background: #F4F9F7;
+  border-left: 3px solid #8DA47E;
+  border-radius: .5rem;
+  padding: .6rem .9rem;
+}
+.ai-tips ul { margin: .25rem 0 0 1.1rem; padding: 0; }
+
+/* 基础：说明与分享 */
+.ai-basic .field { width: 100%; }
+.ai-basic label { color: #4A4541; }
+
+/* =========================================================
+   儿童模式（家长为孤独症儿童开启）
+   - 点击反馈动画（让小朋友知道"点到了"）
+   - 常驻「回家」浮钮（永不迷路）
+   - 儿童模式大按钮首页
+   ========================================================= */
+
+/* 点击反馈：任意可点击元素被点会"弹一下" + 短暂高亮圈 */
+@keyframes tap-pop {
+  0%   { transform: scale(1);    }
+  35%  { transform: scale(0.94); }
+  100% { transform: scale(1);    }
+}
+.tap-anim {
+  animation: tap-pop 0.26s ease both;
+  box-shadow: 0 0 0 3px rgba(184,92,60,.35);
+}
+/* 关闭动效时：不播放弹动（提示音仍由 JS 控制），避免感官不适 */
+html[data-motion="off"] .tap-anim { animation: none; }
+html[data-motion="off"] .tap-anim { box-shadow: none; }
+
+/* 常驻「回家」浮钮 */
+#home-fab {
+  position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 55;
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .6rem .9rem; border-radius: 9999px; border: none;
+  background: #B85C3C; color: #fff; font-weight: 700; font-size: 1rem;
+  cursor: pointer; box-shadow: 0 8px 22px rgba(184,92,60,.40);
+  transition: transform .15s ease, background-color .2s ease;
+}
+#home-fab:hover { background: #9F4A2E; }
+#home-fab:active { transform: scale(.95); }
+#home-fab .home-fab-label { display: none; }
+/* 儿童模式：浮钮更大、显示文字，更醒目 */
+.kid-mode #home-fab {
+  right: 1rem; bottom: 1rem;
+  padding: .8rem 1.1rem; font-size: 1.15rem;
+  background: #8DA47E; box-shadow: 0 10px 26px rgba(141,164,126,.45);
+}
+.kid-mode #home-fab:hover { background: #6F8463; }
+.kid-mode #home-fab .home-fab-label { display: inline; }
+
+/* 儿童模式：隐藏页脚外部慈善外链，防止误触跳出站点 */
+.kid-mode #footer-charity { display: none; }
+
+/* 儿童模式大按钮首页 */
+.kid-home { max-width: 880px; margin: 0 auto; padding: .5rem 0 3rem; }
+.kid-welcome { text-align: center; margin: 1.5rem 0 2rem; }
+.kid-wave { font-size: 2.6rem; display: inline-block; }
+.kid-title {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: #2E2A26; margin: .4rem 0 .5rem;
+}
+.kid-sub { font-size: 1.05rem; color: #7E756A; }
+.kid-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem;
+}
+@media (min-width: 640px) { .kid-grid { grid-template-columns: repeat(4, 1fr); } }
+.kid-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .35rem; text-align: center; text-decoration: none;
+  background: #FDFAF6; border: 2px solid #ECE3D8; border-radius: 1.5rem;
+  padding: 1.6rem 1rem; min-height: 160px;
+  transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.kid-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(141,164,126,.22); border-color: #8DA47E; background: #F4F9F4; }
+.kid-card:active { transform: scale(.97); }
+.kid-emoji { font-size: 3.2rem; line-height: 1; }
+.kid-label { font-weight: 700; font-size: 1.15rem; color: #2E2A26; }
+.kid-hint { font-size: .82rem; color: #9A928A; line-height: 1.4; }
+.kid-foot {
+  text-align: center; margin-top: 2rem; font-size: .95rem; color: #B85C3C;
+  background: #F0D9CC; border-radius: 9999px; padding: .6rem 1rem; display: inline-block;
+}
+.kid-home .kid-foot { display: block; text-align: center; }
+
+/* ============ 新手引导教程（onboarding tour） ============ */
+/* 半透明遮罩：盖住其它区域，只让高亮元素可点 */
+#tour-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(28, 22, 18, 0.55);
+}
+/* 高亮目标元素：提到遮罩之上 + 陶土色聚光圈 */
+.tour-hl {
+  position: relative;
+  z-index: 10001 !important;
+  box-shadow: 0 0 0 4px #B85C3C, 0 0 18px 5px rgba(184, 92, 60, 0.55);
+  border-radius: 10px;
+  outline: none;
+}
+/* 居中央的欢迎/询问卡片 */
+#tour-card {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+.tour-card-inner {
+  pointer-events: auto;
+  background: #fff;
+  border: 1px solid #EBD9C9;
+  border-radius: 20px;
+  box-shadow: 0 18px 50px rgba(60, 40, 28, 0.28);
+  max-width: 380px;
+  width: 100%;
+  padding: 2rem 1.6rem 1.6rem;
+  text-align: center;
+}
+.tour-emoji { font-size: 2.6rem; line-height: 1; margin-bottom: .6rem; }
+.tour-title { font-size: 1.3rem; font-weight: 700; color: #3a2f28; margin-bottom: .5rem; }
+.tour-desc { font-size: .95rem; color: #6b5d52; line-height: 1.6; margin-bottom: 1.3rem; }
+/* 底部气泡 */
+#tour-pop {
+  position: fixed;
+  left: 50%;
+  bottom: 5.4rem;
+  transform: translateX(-50%);
+  z-index: 10002;
+  width: min(92vw, 460px);
+  pointer-events: none;
+}
+.tour-pop-inner {
+  pointer-events: auto;
+  background: #fff;
+  border: 1px solid #EBD9C9;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(60, 40, 28, 0.28);
+  padding: 1rem 1.1rem 1.1rem;
+  text-align: center;
+}
+.tour-txt { font-size: .95rem; color: #3a2f28; line-height: 1.6; margin-bottom: .9rem; }
+.tour-btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  padding: .6rem 1.4rem;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.tour-btn:active { transform: scale(.96); }
+.tour-btn-primary { background: #B85C3C; color: #fff; box-shadow: 0 6px 16px rgba(184, 92, 60, 0.32); }
+.tour-btn-primary:hover { box-shadow: 0 8px 22px rgba(184, 92, 60, 0.4); }
+.tour-skip {
+  display: block;
+  width: 100%;
+  margin-top: .7rem;
+  background: none;
+  border: 0;
+  color: #9a8a7c;
+  font-size: .85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.tour-skip:hover { color: #6b5d52; }
+
+/* ============ 手机端适配（≤767px） ============ */
+@media (max-width: 767px) {
+  /* 无障碍工具条常驻底部，方便单手操作字号 / 朗读 / 语言切换 */
+  #a11y-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; flex-wrap: wrap; gap: .25rem; justify-content: center;
+    background: rgba(61,69,80,.92); backdrop-filter: blur(6px);
+    padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 12px rgba(0,0,0,.12);
+  }
+  #a11y-bar .a11y-bar-btn, #a11y-bar .lang-select { font-size: .8rem; padding: .4rem .6rem; }
+  /* 避免页面内容被底部工具条遮挡 */
+  body { padding-bottom: 4.4rem; }
+
+  /* 「回家」浮钮上移到工具条上方，避免被遮挡 */
+  #home-fab { bottom: 5rem; right: .9rem; padding: .55rem .8rem; font-size: .95rem; }
+  .kid-mode #home-fab { bottom: 5.2rem; right: .9rem; padding: .75rem 1rem; font-size: 1.05rem; }
+
+  /* 孩子的世界 / 照片墙改 2 列大图，看得更清楚 */
+  .child-photos { grid-template-columns: repeat(2, 1fr) !important; gap: .6rem; }
+
+  /* 按钮触摸目标加大，更好点 */
+  .btn { padding: .7rem 1.1rem; font-size: 1rem; }
+
+  /* 弹窗接近全屏（底部抽屉式），可滚动 */
+  .modal-overlay { padding: 0; align-items: flex-start; }
+  .modal-box {
+    width: 100% !important; max-width: 100% !important; max-height: 92vh !important;
+    border-radius: 1rem 1rem 0 0; margin: 8vh auto 0 !important; overflow-y: auto;
+  }
+
+  /* 社区评论框窄屏纵向堆叠、按钮全宽 */
+  #app .comment-form { flex-direction: column; align-items: stretch; }
+  #app .comment-form .btn { width: 100%; }
+}

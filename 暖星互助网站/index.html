@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  暖星互助 · 自闭症儿童公益帮扶平台 (MVP)
+  -------------------------------------------------
+  前端：HTML + Tailwind CSS(CDN) + 原生 JavaScript，调用 /api 接口
+  后端：server/index.mjs（Node 内置 http + node:sqlite，零依赖），数据存 SQLite
+  适配手机 / 平板 / 电脑。支持字体放大、文字朗读、关闭动画三种无障碍模式。
+-->
+<html lang="zh-CN" data-fontsize="normal" data-motion="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暖星互助 · 自闭症儿童公益帮扶平台</title>
+  <meta name="description" content="面向自闭症儿童家长与特教老师的公益无障碍帮扶网站：科普、居家干预素材、家长互助、机构黄页、应急求助。" />
+
+  <!-- 字体：思源宋体（编辑感标题） + 默认中文无衬线 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS（CDN，直接打开即可使用，无需构建） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // 自定义低饱和度、温暖治愈配色
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:   '#FAF5EE', // 主背景：暖米白
+            sand:    '#F0E6D8', // 次级背景：浅沙
+            paper:   '#FDFAF4', // 卡片背景
+            sage:    { DEFAULT: '#8DA47E', dark: '#6F8463', soft: '#E7EEDF' }, // 鼠尾草绿（次色）
+            clay:    { DEFAULT: '#B85C3C', dark: '#9F4A2E', soft: '#F0D9CC' }, // 陶土橙红（主色）
+            peach:   { DEFAULT: '#E3B7A0', soft: '#F6E7DE' },
+            sky:     { DEFAULT: '#9DB4C0', soft: '#E3ECF0' },
+            ink:     '#2E2A26', // 主文字：深暖褐
+            muted:   '#7E756A', // 次要文字
+            line:    '#E5DACA', // 描边
+          },
+          fontFamily: {
+            sans:  ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif SC"', '"Songti SC"', 'STSong', 'serif'],
+          },
+          borderRadius: { xl2: '1.25rem' },
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased">
+
+  <!-- ===================== 精简工具条 ===================== -->
+  <div id="a11y-bar" class="bg-nav-dark text-cream text-xs">
+    <div class="max-w-6xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-end gap-3">
+      <div class="flex items-center gap-1" role="group" aria-label="字体大小">
+        <span class="opacity-60" data-i18n="字号">字号</span>
+        <select id="font-select" class="lang-select" aria-label="字号">
+          <option value="small">A-</option>
+          <option value="normal" selected>A</option>
+          <option value="large">A+</option>
+          <option value="xlarge">A++</option>
+        </select>
+      </div>
+      <label class="flex items-center gap-1" aria-label="语言">
+        <span aria-hidden="true" class="opacity-60">语言</span>
+        <select id="lang-select" class="lang-select" aria-label="选择语言"></select>
+      </label>
+      <button id="tts-toggle" class="a11y-bar-btn" aria-pressed="false" data-i18n="朗读">朗读</button>
+      <button id="motion-toggle" class="a11y-bar-btn" aria-pressed="true" data-i18n="动画">动画</button>
+      <button id="kid-toggle" class="a11y-bar-btn" aria-pressed="false" title="开启后：大按钮、点一下有反馈、不会迷路，适合小朋友使用">儿童模式</button>
+    </div>
+  </div>
+
+  <!-- ===================== Logo + 导航（合一） ===================== -->
+  <header class="bg-nav-dark sticky top-0 z-40">
+    <nav class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between h-14">
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-full bg-sage flex items-center justify-center text-white text-xl" aria-hidden="true">星</div>
+          <div>
+            <h1 class="text-lg font-bold text-cream leading-tight">暖星互助</h1>
+            <p class="text-xs text-cream/50" data-i18n="自闭症儿童公益帮扶平台 · 科普 · 干预 · 互助">自闭症儿童公益帮扶平台 · 科普 · 干预 · 互助</p>
+          </div>
+        </div>
+
+        <ul class="hidden md:flex items-center h-full text-sm">
+          <li><a href="#/home"      class="nav-dark-link" data-i18n="首页">首页</a></li>
+          <li><a href="#/science"   class="nav-dark-link" data-i18n="科普">科普</a></li>
+          <li data-kid="hide"><a href="#/materials" class="nav-dark-link" data-i18n="素材">素材</a></li>
+          <li data-kid="hide"><a href="#/community" class="nav-dark-link" data-i18n="社区">社区</a></li>
+          <li class="relative group" data-kid="hide">
+            <button class="nav-dark-link" data-i18n="更多">更多</button>
+            <div class="absolute right-0 top-full hidden group-hover:block bg-nav-dark border-t border-white/10 py-2 min-w-[140px] shadow-xl">
+              <a href="#/orgs"      class="block px-4 py-1.5 text-cream text-sm hover:bg-white/10" data-i18n="机构查询">机构查询</a>
+              <a href="#/emergency" class="block px-4 py-1.5 text-cream text-sm hover:bg-white/10" data-i18n="应急求助">应急求助</a>
+              <a href="#/praise"    class="block px-4 py-1.5 text-cream text-sm hover:bg-white/10" data-i18n="夸夸墙">夸夸墙</a>
+              <a href="#/create"    class="block px-4 py-1.5 text-cream text-sm hover:bg-white/10" data-i18n="AI 创作">🎨 AI 创作</a>
+            </div>
+          </li>
+          <li data-kid="hide"><a href="#/profile"   class="nav-dark-link" id="nav-profile" data-i18n="个人中心">个人中心</a></li>
+          <li data-kid="hide"><a href="#/admin"     class="nav-dark-link hidden" id="nav-admin" data-i18n="管理后台">管理后台</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#/auth" id="nav-auth" class="hidden md:inline-block text-sm px-4 py-1.5 rounded-full bg-sage hover:bg-sage-dark text-white transition font-medium" data-i18n="登录 / 注册">登录 / 注册</a>
+          <button id="menu-btn" class="md:hidden p-2 rounded text-cream hover:bg-white/10" aria-label="打开菜单" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 移动端折叠菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-white/10 bg-nav-dark">
+      <ul class="px-4 py-3 flex flex-col gap-1 text-sm text-cream">
+        <li><a href="#/home"      class="nav-dark-link block" data-i18n="首页">首页</a></li>
+        <li><a href="#/science"   class="nav-dark-link block" data-i18n="科普">科普</a></li>
+        <li data-kid="hide"><a href="#/materials" class="nav-dark-link block" data-i18n="素材">素材</a></li>
+        <li data-kid="hide"><a href="#/community" class="nav-dark-link block" data-i18n="社区">社区</a></li>
+        <li data-kid="hide"><a href="#/orgs"      class="nav-dark-link block" data-i18n="机构查询">机构查询</a></li>
+        <li data-kid="hide"><a href="#/emergency" class="nav-dark-link block" data-i18n="应急求助">应急求助</a></li>
+        <li data-kid="hide"><a href="#/praise"    class="nav-dark-link block" data-i18n="夸夸墙">夸夸墙</a></li>
+        <li data-kid="hide"><a href="#/create"    class="nav-dark-link block" data-i18n="AI 创作">🎨 AI 创作</a></li>
+        <li data-kid="hide"><a href="#/profile"   class="nav-dark-link block" data-i18n="个人中心">个人中心</a></li>
+        <li data-kid="hide"><a href="#/admin"     class="nav-dark-link block hidden" id="nav-admin-m" data-i18n="管理后台">管理后台</a></li>
+        <li data-kid="hide"><a href="#/auth"      class="nav-dark-link block" data-i18n="登录 / 注册">登录 / 注册</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===================== 页面主体（视图在此渲染） ===================== -->
+  <main id="app" class="max-w-6xl mx-auto px-4 py-6 min-h-[70vh]"></main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="bg-sand border-t border-line mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-sm text-muted">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <p class="font-semibold text-ink mb-1">暖星互助</p>
+          <p data-i18n="本平台为公益演示项目（MVP），内容仅供参考，不能替代专业医疗诊断与干预。">本平台为公益演示项目（MVP），内容仅供参考，不能替代专业医疗诊断与干预。</p>
+        </div>
+        <div class="space-y-1 text-right">
+          <p data-i18n="如遇紧急危险，请立即拨打 110 / 120。">如遇紧急危险，请立即拨打 <span class="text-ink font-semibold">110</span> / <span class="text-ink font-semibold">120</span>。</p>
+          <p><a id="footer-charity" href="https://gongyi.qq.com/succor/project_list.htm#s_status=1&s_tid=73&s_key=%E5%AD%A4%E7%8B%AC%E7%97%87&p=1" target="_blank" rel="noopener" class="link" data-i18n="做慈善，支持孤独症儿童公益项目">做慈善，支持孤独症儿童公益项目</a></p>
+          <p>© <span id="foot-year">2026</span> 暖星互助 · <span data-i18n="用爱与专业，陪伴每一颗星星">用爱与专业，陪伴每一颗星星</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 常驻「回家」浮钮：无论小朋友乱点到哪里，一键回首页，防止迷路 -->
+  <button id="home-fab" aria-label="回家" title="回家">
+    <span class="home-fab-ico" aria-hidden="true">🏠</span>
+    <span class="home-fab-label">回家</span>
+  </button>
+
+  <!-- 朗读高亮提示条 -->
+  <div id="tts-status" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-ink text-cream text-sm px-4 py-2 rounded-full shadow-lg hidden z-50"></div>
+
+  <!-- Supabase（免服务器模式）：配置了 assets/js/supabase-config.js 时，账号与数据走云端，跨设备同步；未配置则回退本地 /api -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/lang.js"></script>
+  <script src="assets/js/voicesys.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/effects.js"></script>
+</body>
+</html>
