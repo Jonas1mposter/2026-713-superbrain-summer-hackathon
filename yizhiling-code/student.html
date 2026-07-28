@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>益志领学生端 · 与导师同行</title>
+<style>
+:root {
+  --primary: #6366F1;
+  --primary-light: #818CF8;
+  --primary-dark: #4F46E5;
+  --primary-soft: #E0E5FF;
+  --primary-gradient: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+  --primary-gradient-deep: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  --accent: #FF6B35;
+  --accent-gradient: linear-gradient(135deg, #FF6B35 0%, #FF9966 100%);
+  --bg: #F5F5F7;
+  --bg-soft: #FAF9FE;
+  --card: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --border: #F0F0F0;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-primary: 0 8px 24px rgba(99, 102, 241, 0.3);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --green: #00B578;
+  --green-soft: #E6F7F0;
+  --gold: #F6AD55;
+  --purple: #6366F1;
+  --purple-soft: #EEEFFF;
+  --teal: #14B8A6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #E5E5EA;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #E0E5FF 0%, #E5E5EA 50%, #FFE0CC 100%);
+  padding: 0;
+}
+
+@media (min-width: 481px) {
+  body { padding: 24px 16px; align-items: flex-start; }
+}
+
+.phone-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+@media (min-width: 481px) {
+  .phone-container {
+    min-height: auto;
+    height: 90vh;
+    max-height: 900px;
+    border-radius: 32px;
+    border: 8px solid #1A1A1A;
+  }
+}
+
+/* ===== Status Bar ===== */
+.status-bar {
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.status-bar-right { display: flex; gap: 6px; align-items: center; }
+
+/* ===== Login Screen ===== */
+.login-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #6366F1 0%, #4F46E5 40%, #7C3AED 100%);
+  overflow: hidden;
+}
+
+.login-screen::before {
+  content: "";
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-screen::after {
+  content: "";
+  position: absolute;
+  bottom: -100px; left: -60px;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-hero {
+  padding: 60px 32px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.login-logo {
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 32px; font-weight: 800;
+  color: white;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.login-title {
+  font-size: 28px; font-weight: 800;
+  color: white;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.5px;
+}
+
+.login-card {
+  margin: 0 24px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  padding: 28px 24px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  animation: cardSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+@keyframes cardSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-label {
+  font-size: 12px; font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.login-select-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.login-select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.login-select:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.login-select option {
+  background: #4F46E5;
+  color: white;
+}
+
+.login-select-arrow {
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.login-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  font-size: 15px;
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.login-input::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+.login-input:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: white;
+  color: #4F46E5;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.login-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,107,53,0.15) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.login-btn:hover::before { opacity: 1; }
+
+.login-hint {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 16px;
+}
+
+.login-hint span {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+}
+
+.login-features {
+  margin-top: auto;
+  padding: 32px 32px calc(40px + var(--safe-bottom));
+  display: flex;
+  justify-content: space-around;
+  position: relative;
+  z-index: 1;
+}
+
+.login-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.login-feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+
+.login-feature-text {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+/* ===== Top Header ===== */
+.top-header {
+  padding: 8px 16px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--card);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.user-info { display: flex; align-items: center; gap: 10px; }
+
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--primary-gradient);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 16px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.brand-text { display: flex; flex-direction: column; }
+.brand-name { font-size: 16px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+.brand-sub { font-size: 10px; color: var(--text-tertiary); margin-top: 1px; }
+
+.header-status {
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 600;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.header-status .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.header-status.offline {
+  background: #F5F5F5;
+  color: var(--text-tertiary);
+}
+
+.header-status.offline .dot {
+  background: var(--text-tertiary);
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== Chat Area ===== */
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-soft);
+}
+
+.chat-date-divider {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  padding: 8px 0;
+  position: relative;
+}
+
+.chat-date-divider::before,
+.chat-date-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 60px;
+  height: 1px;
+  background: var(--border);
+}
+
+.chat-date-divider::before { left: 50%; transform: translateX(-90px); }
+.chat-date-divider::after { right: 50%; transform: translateX(90px); }
+
+.msg-row {
+  display: flex;
+  gap: 8px;
+  max-width: 85%;
+  animation: msgSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes msgSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg-row.mine { flex-direction: row-reverse; align-self: flex-end; }
+
+.msg-avatar {
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.msg-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.msg-row.mine .msg-bubble {
+  background: var(--primary-gradient);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+.msg-row.other .msg-bubble {
+  background: var(--card);
+  color: var(--text-primary);
+  border-bottom-left-radius: 6px;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.msg-row.mine .msg-time { text-align: right; }
+
+/* ===== Typing Indicator ===== */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--card);
+  border-radius: 16px;
+  border-bottom-left-radius: 6px;
+  width: fit-content;
+  box-shadow: var(--shadow-sm);
+}
+
+.typing-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ===== Input Area ===== */
+.input-area {
+  padding: 10px 12px calc(14px + var(--safe-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 22px;
+  padding: 2px 4px 2px 14px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--primary);
+  background: var(--card);
+}
+
+.input-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 14px;
+  outline: none;
+  color: var(--text-primary);
+}
+
+.input-wrapper input::placeholder { color: var(--text-tertiary); }
+
+.send-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-gradient);
+  color: #fff;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.send-btn:active {
+  transform: scale(0.88);
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
+}
+
+.send-btn:disabled {
+  background: var(--border);
+  box-shadow: none;
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* ===== Mentor Info Banner ===== */
+.mentor-banner {
+  margin: 0 16px 0;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.mentor-banner::before {
+  content: "";
+  position: absolute;
+  top: -40px; right: -20px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.mentor-banner-avatar {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.mentor-banner-info { flex: 1; position: relative; z-index: 1; }
+.mentor-banner-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.mentor-banner-sub { font-size: 12px; opacity: 0.85; }
+
+.mentor-banner-action {
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  font-size: 12px; font-weight: 600;
+  color: white;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mentor-banner-action:active { transform: scale(0.94); }
+
+/* ===== Empty State ===== */
+.empty-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-chat-icon {
+  width: 64px; height: 64px;
+  border-radius: 20px;
+  background: var(--purple-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  animation: emptyBounce 2s ease-in-out infinite;
+}
+
+@keyframes emptyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.empty-chat-text {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}
+
+.empty-chat-text strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+<div class="phone-container">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span id="statusTime">09:41</span>
+    <div class="status-bar-right">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="4" y="4" width="3" height="8" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/><rect x="12" y="0" width="3" height="12" rx="1"/></svg>
+      <span style="font-size:11px;font-weight:600;">5G</span>
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><rect x="3" y="3" width="14" height="6" rx="1.5" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx="0.75" fill="currentColor"/></svg>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-hero">
+      <div class="login-logo">益</div>
+      <div class="login-title">益志领</div>
+      <div class="login-subtitle">学生端 · 与导师同行</div>
+    </div>
+    <div class="login-card">
+      <label class="login-label">选择身份</label>
+      <div class="login-select-wrap">
+        <select class="login-select" id="studentSelect">
+          <option value="">选择你的名字</option>
+        </select>
+        <span class="login-select-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+      <label class="login-label">登录密码</label>
+      <input type="password" class="login-input" id="loginPwd" placeholder="初始密码: 123456" onkeydown="if(event.key==='Enter')doStudentLogin()">
+      <button class="login-btn" onclick="doStudentLogin()">进入</button>
+      <div class="login-hint">初始密码 <span>123456</span> · 登录后可修改</div>
+    </div>
+    <div class="login-features">
+      <div class="login-feature">
+        <div class="login-feature-icon">💬</div>
+        <div class="login-feature-text">实时沟通</div>
+      </div>
+      <div class="login-feature">
+        <div class="login-feature-icon">🎯</div>
+        <div class="login-feature-text">成长规划</div>
+      </div>
+      <div class="login-feature">
+        <div class="login-feature-icon">📹</div>
+        <div class="login-feature-text">视频辅导</div>
+      </div>
+    </div>
+    <a href="/" style="display:block;margin-top:20px;color:rgba(255,255,255,0.6);font-size:13px;text-decoration:none;text-align:center;">← 返回首页</a>
+  </div>
+  <div id="chatInterface" style="display:none; flex:1; flex-direction:column; min-height:0;">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="user-info">
+        <div class="brand-logo" id="myAvatar">我</div>
+        <div class="brand-text">
+          <span class="brand-name" id="myName">未登录</span>
+          <span class="brand-sub" id="targetName">选择导师中</span>
+        </div>
+      </div>
+      <div class="header-status offline" id="connStatus">
+        <span class="dot"></span>
+        <span id="connStatusText">离线</span>
+      </div>
+    </div>
+
+    <!-- Mentor Banner -->
+    <div style="padding: 12px 0 0;">
+      <div class="mentor-banner">
+        <div class="mentor-banner-avatar" id="mentorAvatar">导</div>
+        <div class="mentor-banner-info">
+          <div class="mentor-banner-name" id="mentorName">导师</div>
+          <div class="mentor-banner-sub" id="mentorSub">点击下方开始沟通</div>
+        </div>
+        <div class="mentor-banner-action" onclick="showToast('导师信息')">详情</div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-area" id="msgList">
+      <div class="empty-chat" id="emptyChat">
+        <div class="empty-chat-icon">💬</div>
+        <div class="empty-chat-text">
+          开始和 <strong id="emptyMentorName">导师</strong> 聊聊吧<br>
+          你的每一条消息都会被用心对待
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <input type="text" id="msgInput" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sendStuMsg()">
+      </div>
+      <button class="send-btn" id="sendBtn" onclick="sendStuMsg()" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ 学生数据（来自飞书学生表） ============
+var STUDENTS = [
+  { name:'小雨', id:'student_小雨', color:'#6366F1', init:'雨', mentorId:'mentor_张明远' },
+  { name:'阿木', id:'student_阿木', color:'#00B578', init:'木', mentorId:'mentor_李思源' },
+  { name:'志强', id:'student_志强', color:'#F6AD55', init:'强', mentorId:'mentor_张明远' },
+  { name:'小芳', id:'student_小芳', color:'#14B8A6', init:'芳', mentorId:'mentor_王晓琳' },
+  { name:'小琪', id:'student_小琪', color:'#EC4899', init:'琪', mentorId:'mentor_刘雅琴' },
+  { name:'陈乐', id:'student_陈乐', color:'#8B5CF6', init:'乐', mentorId:'mentor_刘雅琴' },
+  { name:'王浩', id:'student_王浩', color:'#A78BFA', init:'浩', mentorId:'mentor_赵鹏飞' },
+  { name:'林晓', id:'student_林晓', color:'#0EA5E9', init:'晓', mentorId:'mentor_陈志豪' },
+  { name:'张悦', id:'student_张悦', color:'#F97316', init:'悦', mentorId:'mentor_张明远' },
+  { name:'黄蕾', id:'student_黄蕾', color:'#84CC16', init:'蕾', mentorId:'mentor_王晓琳' },
+];
+
+// 自动检测 WebSocket 地址（开发=localhost:3001，生产=同域名 80/Nginx 代理）
+var WS_URL = (function(){ try { return 'ws://' + window.location.host; } catch(e) { return 'ws://localhost:3001'; } })();
+var ws = null;
+var currentStudent = null;
+var currentMentorId = null;
+var msgCache = {};
+var isTyping = false;
+var typingTimer = null;
+
+// 加载已存消息
+function loadCache() {
+  try { var d = localStorage.getItem('yzl_student_msgs'); return d ? JSON.parse(d) : {}; } catch { return {}; }
+}
+function saveCache() {
+  try { localStorage.setItem('yzl_student_msgs', JSON.stringify(msgCache)); } catch {}
+}
+msgCache = loadCache();
+
+// 更新状态栏时间
+function updateStatusTime() {
+  var now = new Date();
+  var h = String(now.getHours()).padStart(2, '0');
+  var m = String(now.getMinutes()).padStart(2, '0');
+  document.getElementById('statusTime').textContent = h + ':' + m;
+}
+updateStatusTime();
+setInterval(updateStatusTime, 30000);
+
+// 初始化学生选择器
+function initStudentSelect() {
+  var sel = document.getElementById('studentSelect');
+  sel.innerHTML = '<option value="">选择你的名字</option>' +
+    STUDENTS.map(function(s){
+      return '<option value="'+s.id+'">'+s.name+' · '+s.mentorId.replace('mentor_','')+'导师</option>';
+    }).join('');
+}
+
+// Toast
+function showToast(msg) {
+  var t = document.createElement('div');
+  t.style.cssText = 'position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:#fff;padding:8px 20px;border-radius:12px;font-size:13px;z-index:9999;animation:toastIn 0.3s ease;';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; }, 2000);
+  setTimeout(function(){ t.remove(); }, 2400);
+}
+
+// 学生登录
+function doStudentLogin() {
+  var sel = document.getElementById('studentSelect');
+  var pwd = document.getElementById('loginPwd').value.trim();
+  if (!sel.value) return showToast('请选择你的名字');
+  if (pwd !== '123456') return showToast('密码错误，初始密码: 123456');
+
+  var s = STUDENTS.find(function(x){ return x.id === sel.value; });
+  if (!s) return;
+
+  currentStudent = s;
+  currentMentorId = s.mentorId;
+
+  // 更新头像和名称
+  var avatar = document.getElementById('myAvatar');
+  avatar.style.background = s.color;
+  avatar.textContent = s.init;
+  document.getElementById('myName').textContent = s.name;
+  
+  var mentorName = s.mentorId.replace('mentor_', '');
+  document.getElementById('targetName').textContent = mentorName + ' 导师';
+  document.getElementById('mentorName').textContent = mentorName + ' 导师';
+  document.getElementById('mentorSub').textContent = '你的专属导师';
+  document.getElementById('mentorAvatar').textContent = mentorName.charAt(0);
+  document.getElementById('emptyMentorName').textContent = mentorName + '导师';
+
+  // 淡出登录页
+  var loginScreen = document.getElementById('loginScreen');
+  loginScreen.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+  loginScreen.style.opacity = '0';
+  loginScreen.style.transform = 'scale(1.05)';
+  setTimeout(function() {
+    loginScreen.style.display = 'none';
+    document.getElementById('chatInterface').style.display = 'flex';
+    document.getElementById('sendBtn').disabled = false;
+  }, 400);
+
+  connectWS();
+}
+
+// 连接WebSocket
+function connectWS() {
+  if (ws && ws.readyState === WebSocket.OPEN) return;
+  try {
+    ws = new WebSocket(WS_URL);
+    var wsTimer = setTimeout(function() {
+      if (ws && ws.readyState !== WebSocket.OPEN) { try { ws.close(); } catch(e){} }
+    }, 5000);
+    ws.onopen = function() {
+      clearTimeout(wsTimer);
+      ws.send(JSON.stringify({ type: 'auth', userId: currentStudent.id }));
+      var status = document.getElementById('connStatus');
+      status.classList.remove('offline');
+      document.getElementById('connStatusText').textContent = '在线';
+      renderMessages();
+    };
+    ws.onmessage = function(e) {
+      var data;
+      try { data = JSON.parse(e.data); } catch { return; }
+      if (data.type === 'message') {
+        var msg = data.data;
+        if (msg.from === currentStudent.id) return;
+        var partner = msg.from === currentStudent.id ? msg.to : msg.from;
+        if (!msgCache[partner]) msgCache[partner] = [];
+        if (!msgCache[partner].some(function(m){ return m.id === msg.id; })) {
+          msgCache[partner].push(msg);
+          saveCache();
+          if (partner === currentMentorId) renderMessages();
+        }
+      }
+      if (data.type === 'online') {
+        if (data.users && data.users.indexOf(currentMentorId) >= 0) {
+          document.getElementById('mentorSub').textContent = '当前在线';
+        }
+      }
+    };
+    ws.onclose = function() {
+      clearTimeout(wsTimer);
+      var status = document.getElementById('connStatus');
+      if (status) status.classList.add('offline');
+      var st = document.getElementById('connStatusText');
+      if (st) st.textContent = '离线';
+      setTimeout(connectWS, 3000);
+    };
+    ws.onerror = function() { clearTimeout(wsTimer); };
+  } catch { setTimeout(connectWS, 3000); }
+}
+
+// 发送消息
+function sendStuMsg() {
+  var input = document.getElementById('msgInput');
+  var text = input.value.trim();
+  if (!text || !currentStudent || !currentMentorId) return;
+
+  var msg = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,8),
+    from: currentStudent.id,
+    to: currentMentorId,
+    text: text,
+    timestamp: Date.now()
+  };
+
+  if (!msgCache[currentMentorId]) msgCache[currentMentorId] = [];
+  msgCache[currentMentorId].push(msg);
+  saveCache();
+
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify({ type: 'message', to: currentMentorId, text: text }));
+  }
+
+  fetch('/api/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: currentStudent.id, to: currentMentorId, text: text })
+  }).catch(function(){});
+
+  input.value = '';
+  renderMessages();
+}
+
+var pollLastTs = 0;
+var pollCount = 0;
+setInterval(function() {
+  if (!currentStudent) return;
+  pollCount++;
+  fetch('/api/messages/new?userId=' + encodeURIComponent(currentStudent.id) + '&after=' + pollLastTs)
+    .then(function(r){ return r.json(); })
+    .then(function(msgs) {
+      var newCount = 0;
+      if (msgs && msgs.length > 0) {
+        msgs.forEach(function(msg) {
+          if (msg.from === currentStudent.id) {
+            if (msg.timestamp > pollLastTs) pollLastTs = msg.timestamp;
+            return;
+          }
+          newCount++;
+          if (!msgCache[currentMentorId]) msgCache[currentMentorId] = [];
+          var exists = msgCache[currentMentorId].some(function(m){ return m.id === msg.id; });
+          if (!exists) {
+            msgCache[currentMentorId].push(msg);
+            saveCache();
+            renderMessages();
+          }
+          if (msg.timestamp > pollLastTs) pollLastTs = msg.timestamp;
+        });
+      }
+      updateDbg(newCount);
+    })
+    .catch(function(){ updateDbg(-1); });
+}, 3000);
+
+function updateDbg(newMsgs) {
+  var el = document.getElementById('dbgBadge');
+  if (!el) return;
+  if (newMsgs < 0) { el.style.background = '#FF4444'; el.textContent = 'poll-err #' + pollCount; return; }
+  el.style.background = '#00B578';
+  el.textContent = 'ok #' + pollCount + (newMsgs > 0 ? ' +' + newMsgs : '');
+}
+
+// 格式化时间
+function formatTime(ts) {
+  if (!ts) return '';
+  var d = new Date(ts);
+  var h = String(d.getHours()).padStart(2, '0');
+  var m = String(d.getMinutes()).padStart(2, '0');
+  return h + ':' + m;
+}
+
+// 渲染消息列表
+function renderMessages() {
+  var list = document.getElementById('msgList');
+  if (!list) return;
+  var msgs = msgCache[currentMentorId] || [];
+  
+  if (msgs.length === 0) {
+    list.innerHTML = '<div class="empty-chat" id="emptyChat">' +
+      '<div class="empty-chat-icon">💬</div>' +
+      '<div class="empty-chat-text">开始和 <strong id="emptyMentorName">' + (currentMentorId ? currentMentorId.replace('mentor_','') : '导师') + '导师</strong> 聊聊吧<br>你的每一条消息都会被用心对待</div>' +
+    '</div>';
+    return;
+  }
+
+  var html = '';
+  var lastDate = '';
+  msgs.forEach(function(m) {
+    var isMine = m.from === (currentStudent ? currentStudent.id : '');
+    var cls = isMine ? 'mine' : 'other';
+    var init = isMine ? (currentStudent ? currentStudent.init : '我') : (currentMentorId ? currentMentorId.replace('mentor_','').charAt(0) : '导');
+    var color = isMine ? (currentStudent ? currentStudent.color : '#6366F1') : '#FF6B35';
+    var ts = formatTime(m.timestamp);
+    
+    // Date divider
+    if (ts) {
+      var msgDate = new Date(m.timestamp || Date.now()).toDateString();
+      if (msgDate !== lastDate) {
+        html += '<div class="chat-date-divider">' + getDateLabel(m.timestamp) + '</div>';
+        lastDate = msgDate;
+      }
+    }
+    
+    html += '<div class="msg-row ' + cls + '">' +
+      '<div class="msg-avatar" style="background:' + color + '">' + init + '</div>' +
+      '<div>' +
+        '<div class="msg-bubble">' + escapeHtml(m.text) + '</div>' +
+        (ts ? '<div class="msg-time">' + ts + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  list.innerHTML = html;
+  setTimeout(function(){ list.scrollTop = list.scrollHeight; }, 50);
+}
+
+function getDateLabel(ts) {
+  if (!ts) return '今天';
+  var d = new Date(ts);
+  var today = new Date();
+  var yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return '今天';
+  if (d.toDateString() === yesterday.toDateString()) return '昨天';
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+
+function escapeHtml(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+initStudentSelect();
+</script>
+<div id="dbgBadge" style="position:fixed;bottom:4px;right:4px;background:#999;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;z-index:9999;font-family:monospace;">init...</div>
+</body>
+</html>

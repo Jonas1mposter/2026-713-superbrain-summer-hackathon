@@ -1,0 +1,18 @@
+[
+  {"type":"text","name":"姓名"},
+  {"type":"select","name":"性别","multiple":false,"options":[{"name":"男"},{"name":"女"}]},
+  {"type":"text","name":"常住城市"},
+  {"type":"text","name":"学校"},
+  {"type":"select","name":"年级","multiple":false,"options":[{"name":"大一"},{"name":"大二"},{"name":"大三"},{"name":"大四"},{"name":"研究生"}]},
+  {"type":"text","name":"所学专业"},
+  {"type":"select","name":"意向行业","multiple":true,"options":[{"name":"互联网科技"},{"name":"金融"},{"name":"教育"},{"name":"医疗"},{"name":"法律"},{"name":"咨询"},{"name":"文化传媒"},{"name":"制造"}]},
+  {"type":"select","name":"需求领域","multiple":true,"options":[{"name":"职业规划"},{"name":"面试技巧"},{"name":"创业指导"},{"name":"人力资源"},{"name":"升学指导"},{"name":"心理陪伴"},{"name":"商务礼仪"}]},
+  {"type":"select","name":"期望授课主题","multiple":true,"options":[{"name":"职场发展规划"},{"name":"面试技巧"},{"name":"行业认知"},{"name":"商务礼仪"},{"name":"大学生成长"}]},
+  {"type":"select","name":"期望导师性别","multiple":false,"options":[{"name":"男"},{"name":"女"},{"name":"不限"}]},
+  {"type":"number","name":"每月可投入时间(小时)"},
+  {"type":"text","name":"个人简介与需求"},
+  {"type":"text","name":"手机号码","style":{"type":"phone"}},
+  {"type":"text","name":"微信号"},
+  {"type":"text","name":"电子邮箱","style":{"type":"email"}},
+  {"type":"select","name":"报名来源","multiple":false,"options":[{"name":"自主报名"},{"name":"学校推荐"},{"name":"基金会邀请"}]}
+]

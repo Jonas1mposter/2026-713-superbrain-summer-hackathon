@@ -1,0 +1,16 @@
+{
+  "name": "workbuddy-duo",
+  "version": "2.0.0",
+  "description": "WorkBuddy Duo - 双人协同工作平台（含手机号登录）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "localtunnel": "^2.0.2",
+    "ws": "^8.18.0"
+  }
+}

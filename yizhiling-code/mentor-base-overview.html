@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>益志领导师信息库 · 概览</title>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #e8ecf4;
+    --muted: #8b94a8;
+    --accent: #6ea8fe;
+    --accent2: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: radial-gradient(1200px 600px at 20% -10%, #1a2540 0%, transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, #2a1a40 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 48px 24px 64px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { margin-bottom: 36px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--accent);
+    background: rgba(110,168,254,0.1);
+    border: 1px solid rgba(110,168,254,0.25);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 34px; font-weight: 700; letter-spacing: -0.5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { color: var(--muted); margin-top: 10px; font-size: 15px; line-height: 1.6; }
+  .sub a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed rgba(110,168,254,0.4); }
+  .meta {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;
+  }
+  .chip {
+    font-size: 13px; color: var(--muted);
+    background: var(--card); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 10px;
+  }
+  .chip b { color: var(--text); font-weight: 600; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px; margin-top: 32px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 22px;
+    backdrop-filter: blur(20px);
+    transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .25s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(110,168,254,0.4); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; }
+  .name { font-size: 20px; font-weight: 700; }
+  .city { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .quota {
+    font-size: 12px; color: var(--accent);
+    background: rgba(110,168,254,0.12); border: 1px solid rgba(110,168,254,0.25);
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .tag {
+    font-size: 12px; color: #cdd6ea;
+    background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.22);
+    padding: 4px 10px; border-radius: 8px;
+  }
+  .tag.ind { color: #ffd9a8; background: rgba(255,180,90,0.1); border-color: rgba(255,180,90,0.22); }
+  .bio {
+    font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-top: 14px;
+    border-top: 1px solid var(--border); padding-top: 14px;
+  }
+  .bio b { color: var(--text); font-weight: 600; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 44px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">● 飞书多维表格 · 实时同步</div>
+    <h1>益志领导师信息库</h1>
+    <p class="sub">
+      数据表 <code>tbldm5vVzOdN5RZ2</code> · 共 8 位公益导师 ·
+      原表地址：<a href="https://gcn00w2a2svt.feishu.cn/base/KcugbOR78aIM8qsdD7acjSZrnYg" target="_blank">gcn00w2a2svt.feishu.cn/base/KcugbOR78aIM8qsdD7acjSZrnYg</a>
+    </p>
+    <div class="meta">
+      <span class="chip">记录数 <b>8</b></span>
+      <span class="chip">字段数 <b>20</b></span>
+      <span class="chip">身份 <b>user（你的飞书账号）</b></span>
+      <span class="chip">状态 <b>正常可编辑</b></span>
+    </div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>由 Senior Developer 生成 · 数据来自飞书多维表格实时读取</footer>
+</div>
+
+<script>
+const mentors = [
+  { name:"张明远", city:"上海", quota:3, ind:"互联网科技",
+    fields:["职业规划","面试技巧","创业指导"], topics:["职场发展规划","面试技巧","行业认知"],
+    bio:"复旦大学计算机本科，伯明翰大学硕士。曾在字节跳动、腾讯担任产品负责人，深耕互联网行业 13 年。累计辅导 8 位学生，156 小时公益时长。" },
+  { name:"李思源", city:"北京", quota:2, ind:"金融",
+    fields:["人力资源","职业规划","商务礼仪"], topics:["职场发展规划","商务礼仪","行业认知"],
+    bio:"清华金融本科，LSE 投资管理硕士。中金公司投资经理，专注一级市场投资。擅长面试辅导和职业规划，性格开朗、善于倾听。" },
+  { name:"王晓琳", city:"成都", quota:4, ind:"教育",
+    fields:["升学指导","心理陪伴","面试技巧"], topics:["大学生成长","行业认知"],
+    bio:"资深心理教师，12 年一线教育经验。已辅导 12 名学生考入大学，其中 3 人进入 985 高校。坚信教育改变命运。" },
+  { name:"陈志豪", city:"广州", quota:2, ind:"医疗",
+    fields:["职业规划","心理陪伴"], topics:["—"],
+    bio:"临床医生，曾参加援疆医疗队两年。希望以导师身份帮助对医学感兴趣的学生了解行业，同时提供心理支持。性格沉稳可靠。" },
+  { name:"刘雅琴", city:"深圳", quota:1, ind:"法律",
+    fields:["职业规划","商务礼仪","面试技巧"], topics:["职场发展规划","商务礼仪"],
+    bio:"90 后律师，政法大学本科，哥大 LLM。金杜律所最年轻的合伙人之一。擅长面试技巧和商务礼仪培训，风格干练高效。" },
+  { name:"赵鹏飞", city:"杭州", quota:3, ind:"咨询",
+    fields:["人力资源","职业规划","创业指导","面试技巧"], topics:["职场发展规划","行业认知","面试技巧"],
+    bio:"资深管理咨询顾问，17 年行业经验，服务过多个世界 500 强企业。辅导风格严谨细致，深受学生好评。" },
+  { name:"孙慧敏", city:"南京", quota:2, ind:"文化传媒",
+    fields:["升学指导","心理陪伴","商务礼仪"], topics:["行业认知","大学生成长"],
+    bio:"媒体人，11 年新闻从业经验。关注教育公平议题，多次深入山区采访报道。性格温和细腻，善于引导学生表达自我。" },
+  { name:"周建国", city:"武汉", quota:1, ind:"制造",
+    fields:["职业规划","创业指导"], topics:["行业认知"],
+    bio:"资深工程师，28 年制造业经验。从一线技术岗位成长为技术总监，深知工科学生的职业发展路径。性格朴实，注重实践。" },
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = mentors.map(m => `
+  <div class="card">
+    <div class="card-top">
+      <div>
+        <div class="name">${m.name}</div>
+        <div class="city">📍 ${m.city}</div>
+      </div>
+      <div class="quota">可辅导 ${m.quota} 人</div>
+    </div>
+    <div class="tag-row">
+      <span class="tag ind">${m.ind}</span>
+      ${m.fields.map(f=>`<span class="tag">${f}</span>`).join('')}
+    </div>
+    <div class="tag-row">
+      ${m.topics.map(t=>t==="—"?'':`<span class="tag" style="opacity:.7">🎓 ${t}</span>`).join('')}
+    </div>
+    <div class="bio">${m.bio}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

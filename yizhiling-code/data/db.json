@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "usr-mrlfq238",
+      "phone": "18521302805",
+      "name": "2805用户",
+      "avatar": "5",
+      "color": "#3b82f6",
+      "createdAt": 1784080932884
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-mrlfq239a",
+      "title": "完成项目需求文档",
+      "description": "整理双人协同平台的功能需求和技术方案，包含用户故事和验收标准",
+      "status": "doing",
+      "assignee": "usr-mrlfq238",
+      "priority": "high",
+      "dueDate": "",
+      "createdAt": 1784080932885,
+      "createdBy": "usr-mrlfq238"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-mrlfq239a",
+      "title": "欢迎使用 WorkBuddy Duo",
+      "content": "# 欢迎使用 WorkBuddy Duo\n\n这是一个**双人协同工作平台**，现已支持手机号登录！\n\n## 🚀 新功能\n\n- 📱 **手机号验证码登录** — 无需注册，输入手机号即可登录\n- ☁️ **云端数据同步** — 数据存储在服务器，多设备同步\n- 🔄 **实时协同** — WebSocket 推送，多人同时编辑实时刷新\n- 🆔 **动态用户体系** — 支持两位协作者独立登录\n\n## 使用方式\n\n1. 输入手机号，获取验证码（演示模式：验证码将直接显示）\n2. 输入验证码登录\n3. 两位协作者分别登录后，即可看到共享的看板和笔记\n\n> 💡 **提示**：在另一台设备或浏览器中登录另一个手机号，即可体验真正的双人协同！",
+      "lastEditedBy": "usr-mrlfq238",
+      "lastEditedAt": 1784080932885,
+      "createdAt": 1784080932885
+    }
+  ],
+  "seeded": true
+}

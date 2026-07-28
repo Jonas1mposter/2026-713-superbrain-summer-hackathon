@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkBuddy Duo - 双人协同工作平台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+</head>
+<body>
+
+  <!-- ========== Login Overlay ========== -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="login-logo-icon">🤝</span>
+        <h1>WorkBuddy Duo</h1>
+        <p class="login-subtitle">双人协同工作平台</p>
+      </div>
+
+      <!-- Phone input step -->
+      <div class="login-step" id="loginStep1">
+        <div class="form-group">
+          <label>手机号</label>
+          <div class="input-with-prefix">
+            <span class="input-prefix">+86</span>
+            <input type="tel" id="loginPhone" placeholder="请输入手机号" maxlength="11" autocomplete="tel">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="sendCodeBtn" disabled>获取验证码</button>
+        <p class="login-hint">💡 演示模式：点击后验证码将直接显示</p>
+      </div>
+
+      <!-- Code input step -->
+      <div class="login-step" id="loginStep2" style="display:none;">
+        <div class="login-phone-display">
+          验证码已发送至 <strong id="loginPhoneDisplay"></strong>
+        </div>
+        <div class="form-group">
+          <label>输入6位验证码</label>
+          <input type="text" id="loginCode" placeholder="000000" maxlength="6" autocomplete="one-time-code">
+        </div>
+        <div class="login-demo-badge" id="loginDemoBadge"></div>
+        <button class="btn btn-primary btn-block" id="verifyCodeBtn" disabled>登录</button>
+        <button class="btn btn-link" id="backToPhoneBtn">← 更换手机号</button>
+      </div>
+
+      <!-- Loading -->
+      <div class="login-step" id="loginLoading" style="display:none;">
+        <div class="login-spinner"></div>
+        <p>正在登录...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== App (hidden until login) ========== -->
+  <div id="appContainer" style="display:none;">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">🤝</span>
+          <span class="logo-text">WorkBuddy Duo</span>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-view="tasks">
+          <span class="tab-icon">📋</span>
+          <span>任务看板</span>
+        </button>
+        <button class="tab" data-view="notes">
+          <span class="tab-icon">📝</span>
+          <span>共享笔记</span>
+        </button>
+      </nav>
+      <div class="header-right">
+        <div class="synced-badge" id="syncedBadge">
+          <span class="status-dot synced"></span>
+          <span>已同步</span>
+        </div>
+        <div class="current-user" id="currentUser">
+          <span class="avatar" id="currentUserAvatar">U</span>
+          <span class="user-name" id="currentUserName">用户</span>
+        </div>
+        <button class="btn-logout" id="logoutBtn" title="退出登录">退出</button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="app-main">
+
+      <!-- ===== Task View ===== -->
+      <section class="view active" id="taskView">
+        <div class="view-header">
+          <h2 class="view-title">任务看板</h2>
+          <div class="filter-bar" id="filterBar"></div>
+        </div>
+        <div class="kanban-board" id="kanbanBoard">
+          <div class="kanban-column" data-status="todo">
+            <div class="column-header">
+              <span class="column-title"><span class="column-dot dot-todo"></span>待办</span>
+              <span class="column-count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="list-todo" data-status="todo"></div>
+            <button class="add-task-btn" data-status="todo">+ 添加任务</button>
+          </div>
+          <div class="kanban-column" data-status="doing">
+            <div class="column-header">
+              <span class="column-title"><span class="column-dot dot-doing"></span>进行中</span>
+              <span class="column-count" id="count-doing">0</span>
+            </div>
+            <div class="task-list" id="list-doing" data-status="doing"></div>
+            <button class="add-task-btn" data-status="doing">+ 添加任务</button>
+          </div>
+          <div class="kanban-column" data-status="done">
+            <div class="column-header">
+              <span class="column-title"><span class="column-dot dot-done"></span>已完成</span>
+              <span class="column-count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="list-done" data-status="done"></div>
+            <button class="add-task-btn" data-status="done">+ 添加任务</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Notes View ===== -->
+      <section class="view" id="notesView">
+        <div class="notes-layout">
+          <aside class="notes-sidebar">
+            <div class="sidebar-header">
+              <h3>📝 笔记列表</h3>
+              <button class="add-note-btn" id="addNoteBtn">+ 新建</button>
+            </div>
+            <div class="note-search">
+              <input type="text" id="noteSearch" placeholder="搜索笔记...">
+            </div>
+            <div class="note-list" id="noteList"></div>
+          </aside>
+          <div class="note-editor-area" id="noteEditorArea">
+            <div class="editor-header">
+              <input type="text" class="note-title-input" id="noteTitle" placeholder="输入笔记标题...">
+              <div class="note-meta" id="noteMeta"></div>
+              <button class="btn-icon btn-danger-icon" id="deleteNoteBtn" title="删除笔记">🗑</button>
+            </div>
+            <div class="editor-body">
+              <div class="editor-pane">
+                <textarea class="note-content-input" id="noteContent" placeholder="在此输入 Markdown 内容...&#10;&#10;# 标题&#10;**加粗** *斜体*&#10;- 列表项&#10;[链接](url)&#10;```代码块```"></textarea>
+              </div>
+              <div class="preview-pane">
+                <div class="preview-label">预览</div>
+                <div class="note-preview markdown-body" id="notePreview"></div>
+              </div>
+            </div>
+          </div>
+          <div class="note-editor-area empty-state-area" id="noteEmptyState" style="display:none;">
+            <div class="empty-state">
+              <div class="empty-icon">📝</div>
+              <p>选择或新建一条笔记开始编辑</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== Task Modal ========== -->
+    <div class="modal-overlay" id="taskModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="taskModalTitle">新建任务</h3>
+          <button class="modal-close" id="taskModalClose">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>任务标题 <span class="required">*</span></label>
+            <input type="text" id="taskTitle" placeholder="输入任务标题..." maxlength="100">
+          </div>
+          <div class="form-group">
+            <label>描述（可选）</label>
+            <textarea id="taskDesc" rows="3" placeholder="输入任务描述..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>负责人</label>
+              <select id="taskAssignee"></select>
+            </div>
+            <div class="form-group">
+              <label>优先级</label>
+              <select id="taskPriority">
+                <option value="low">🟢 低</option>
+                <option value="medium" selected>🟡 中</option>
+                <option value="high">🔴 高</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>截止日期</label>
+            <input type="date" id="taskDueDate">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger" id="taskDeleteBtn" style="display:none;">删除</button>
+          <div class="footer-spacer"></div>
+          <button class="btn btn-secondary" id="taskCancelBtn">取消</button>
+          <button class="btn btn-primary" id="taskSaveBtn">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Confirm Modal ========== -->
+    <div class="modal-overlay" id="confirmModal">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3 id="confirmTitle">确认操作</h3>
+        </div>
+        <div class="modal-body">
+          <p id="confirmMessage" class="confirm-message">确定要执行此操作吗？</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="confirmCancelBtn">取消</button>
+          <button class="btn btn-danger" id="confirmOkBtn">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Toast ========== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+  </div>
+
+  <!-- ========== Scripts ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
